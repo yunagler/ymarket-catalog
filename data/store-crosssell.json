@@ -1,0 +1,337 @@
+{
+ "_about": "Cross-sell rails on product pages: for each store, the 3 other stores that the same business customers also bought from (12 months of invoices, branches merged into their parent company), and the store's most-bought items by distinct customers. Stores with too few customers ('fallback': true) show the stores most businesses buy from, under a neutral heading. Built 06/12/2026 from the CRM; no customer data in this file. 'default' = the stores most businesses buy from, for items that sit in no store.",
+ "stores": {
+  "home-delivery-stock-deals": {
+   "related": [
+    "food-packaging-delivery-solutions",
+    "bulk-paper-towel-office-supplies",
+    "safety-ppe-equipment-for-business"
+   ],
+   "top": [
+    943,
+    407
+   ]
+  },
+  "safety-ppe-equipment-for-business": {
+   "related": [
+    "bulk-paper-towel-office-supplies",
+    "food-packaging-delivery-solutions",
+    "industrial-cleaning-supplies-wholesale"
+   ],
+   "top": [
+    18,
+    19,
+    63,
+    21,
+    20,
+    64,
+    487,
+    62,
+    61,
+    333,
+    886,
+    3
+   ]
+  },
+  "institutional-cleaning-tools-equipment": {
+   "related": [
+    "industrial-cleaning-supplies-wholesale",
+    "professional-cleaning-cloths-microfiber",
+    "safety-ppe-equipment-for-business"
+   ],
+   "top": [
+    250,
+    189,
+    188,
+    187,
+    628,
+    428,
+    326,
+    257,
+    344,
+    253,
+    676,
+    425
+   ]
+  },
+  "heavy-duty-garbage-bags-wholesale": {
+   "related": [
+    "bulk-paper-towel-office-supplies",
+    "food-packaging-delivery-solutions",
+    "industrial-cleaning-supplies-wholesale"
+   ],
+   "top": [
+    934,
+    728,
+    108,
+    173,
+    104,
+    143,
+    685,
+    103,
+    410,
+    974,
+    659,
+    179
+   ]
+  },
+  "industrial-cleaning-supplies-wholesale": {
+   "related": [
+    "bulk-paper-towel-office-supplies",
+    "food-packaging-delivery-solutions",
+    "safety-ppe-equipment-for-business"
+   ],
+   "top": [
+    82,
+    840,
+    1084,
+    846,
+    843,
+    855,
+    839,
+    216,
+    838,
+    438,
+    441,
+    851
+   ]
+  },
+  "food-packaging-delivery-solutions": {
+   "related": [
+    "bulk-paper-towel-office-supplies",
+    "safety-ppe-equipment-for-business",
+    "industrial-cleaning-supplies-wholesale"
+   ],
+   "top": [
+    67,
+    79,
+    708,
+    590,
+    560,
+    899,
+    261,
+    918,
+    135,
+    706,
+    807,
+    710
+   ]
+  },
+  "professional-cleaning-cloths-microfiber": {
+   "related": [
+    "bulk-paper-towel-office-supplies",
+    "industrial-cleaning-supplies-wholesale",
+    "food-packaging-delivery-solutions"
+   ],
+   "top": [
+    167,
+    141,
+    139,
+    148,
+    140,
+    184,
+    233,
+    201,
+    198,
+    182,
+    183,
+    380
+   ]
+  },
+  "disposable-catering-food-service": {
+   "related": [
+    "food-packaging-delivery-solutions",
+    "bulk-paper-towel-office-supplies",
+    "industrial-cleaning-supplies-wholesale"
+   ],
+   "top": [
+    262,
+    217,
+    218,
+    917,
+    323,
+    1031,
+    303,
+    1037,
+    587,
+    910,
+    284,
+    922
+   ]
+  },
+  "warehouse-packaging-supplies-wholesale": {
+   "related": [
+    "safety-ppe-equipment-for-business",
+    "food-packaging-delivery-solutions",
+    "bulk-paper-towel-office-supplies"
+   ],
+   "top": [
+    803,
+    150,
+    750,
+    804,
+    178,
+    177,
+    806,
+    342,
+    152
+   ]
+  },
+  "bulk-paper-towel-office-supplies": {
+   "related": [
+    "food-packaging-delivery-solutions",
+    "safety-ppe-equipment-for-business",
+    "industrial-cleaning-supplies-wholesale"
+   ],
+   "top": [
+    648,
+    781,
+    936,
+    657,
+    866,
+    1029,
+    226,
+    242,
+    91,
+    324,
+    175,
+    174
+   ]
+  },
+  "office-coffee-breakroom-supplies": {
+   "related": [
+    "food-packaging-delivery-solutions",
+    "bulk-paper-towel-office-supplies",
+    "safety-ppe-equipment-for-business"
+   ],
+   "top": [
+    212,
+    244,
+    210,
+    456,
+    246,
+    214,
+    418,
+    106,
+    245,
+    166404,
+    170906
+   ]
+  },
+  "office-supplies-wholesale-business": {
+   "related": [
+    "food-packaging-delivery-solutions",
+    "bulk-paper-towel-office-supplies",
+    "heavy-duty-garbage-bags-wholesale"
+   ],
+   "top": [
+    304,
+    249,
+    419,
+    572,
+    289,
+    287,
+    391,
+    961,
+    963,
+    322,
+    469,
+    692
+   ]
+  },
+  "maintenance-technical-equipment-wholesale": {
+   "related": [
+    "safety-ppe-equipment-for-business",
+    "food-packaging-delivery-solutions",
+    "bulk-paper-towel-office-supplies"
+   ],
+   "top": [
+    753,
+    397,
+    1113,
+    1114,
+    403,
+    630,
+    329,
+    461,
+    411,
+    398,
+    395,
+    353
+   ]
+  },
+  "first-aid-medical-equipment-business": {
+   "related": [
+    "safety-ppe-equipment-for-business",
+    "food-packaging-delivery-solutions",
+    "bulk-paper-towel-office-supplies"
+   ],
+   "top": [
+    147,
+    13,
+    520
+   ],
+   "fallback": true
+  },
+  "institutional-textiles-bedding-wholesale": {
+   "related": [
+    "safety-ppe-equipment-for-business",
+    "food-packaging-delivery-solutions",
+    "bulk-paper-towel-office-supplies"
+   ],
+   "top": [
+    671,
+    688,
+    672,
+    686,
+    782,
+    687,
+    1111,
+    1112
+   ],
+   "fallback": true
+  },
+  "personal-hygiene-products-wholesale": {
+   "related": [
+    "bulk-paper-towel-office-supplies",
+    "heavy-duty-garbage-bags-wholesale",
+    "food-packaging-delivery-solutions"
+   ],
+   "top": [
+    49,
+    86,
+    81,
+    664,
+    663,
+    1081,
+    1054,
+    1052,
+    1044,
+    1051,
+    1053,
+    957
+   ]
+  },
+  "reusable-serving-tools": {
+   "related": [
+    "safety-ppe-equipment-for-business",
+    "food-packaging-delivery-solutions",
+    "bulk-paper-towel-office-supplies"
+   ],
+   "top": [
+    993,
+    989,
+    996,
+    990,
+    991,
+    666
+   ],
+   "fallback": true
+  }
+ },
+ "default": [
+  "safety-ppe-equipment-for-business",
+  "food-packaging-delivery-solutions",
+  "bulk-paper-towel-office-supplies"
+ ]
+}

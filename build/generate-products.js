@@ -30,6 +30,72 @@ const HEADER_CSS_HREF = (() => {
 // times, no blanket certifications) — see build/catalog-copy-policy.js.
 const { sanitizeCatalog } = require('./catalog-copy-policy');
 
+// Cross-sell rails at the bottom of every product page (Yuval 06/12/2026): under the
+// same-category rail, three more rails from three OTHER stores, each linking to its store.
+// Which stores, and which items, come from data/store-crosssell.json — built from CRM
+// invoices (stores the same business customers also buy from; their most-bought items).
+const readJson = (rel, fallback) => {
+  try { return JSON.parse(fs.readFileSync(path.join(ROOT_DIR, rel), 'utf-8')); } catch (e) { return fallback; }
+};
+const STORES_META = (readJson('data/stores-meta.json', {}).stores) || {};
+const XSELL_DATA = readJson('data/store-crosssell.json', {});
+const STORE_XSELL = XSELL_DATA.stores || {};
+const XSELL_DEFAULT = XSELL_DATA.default || [];  // for items that sit in no store
+const NO_PHOTO_IDS = new Set((readJson('data/no-photo.json', {}).ids) || []);
+// Filled in main(): variant group id -> the card that stands for the whole group
+// (its members' own pages are redirect stubs, so a rail links to the group page).
+const GROUP_CARDS = new Map();
+// Product -> store (root category seoSlug, the key used in stores-meta.json), built once.
+let _storeIndex = null;
+function storeIndex(categories, allProducts) {
+  if (_storeIndex) return _storeIndex;
+  const catById = new Map(categories.map(c => [c.id, c]));
+  const catBySlug = new Map(categories.map(c => [c.slug, c]));
+  const storeOf = new Map();
+  const rootByStore = new Map();
+  for (const p of allProducts) {
+    let c = catBySlug.get(p.categorySlug);
+    while (c && c.parentId) c = catById.get(c.parentId);
+    if (c && c.seoSlug) { storeOf.set(p.id, c.seoSlug); rootByStore.set(c.seoSlug, c); }
+  }
+  _storeIndex = { storeOf, rootByStore, byId: new Map(allProducts.map(p => [p.id, p])) };
+  return _storeIndex;
+}
+// One product card for every rail at the bottom of a product page.
+function railCardHtml(it) {
+  const thumb = webpVariant(it.img, '-thumb.webp');
+  const fallbackText = encodeURIComponent((it.name || '').substring(0, 15)).replace(/'/g, '%27');
+  return `
+    <div class="product-card"${it.id ? ` data-id="${it.id}"` : ''}>
+      <div class="product-card__image">
+        <a href="${it.href}" aria-label="${escAttr(it.name)}">
+          <picture>
+            <source srcset="${thumb}" type="image/webp">
+            <img src="${it.img}" alt="${escAttr(it.name)}" loading="lazy" width="258" height="258"
+                 onerror="this.onerror=null;var s=this.parentElement.querySelector('source');if(s)s.remove();this.src='https://placehold.co/300x300/f0f2f5/5a6577?text=${fallbackText}'">
+          </picture>
+        </a>
+      </div>
+      <div class="product-card__body">
+        <h3 class="product-card__name"><a href="${it.href}">${it.name}</a></h3>
+        ${it.price ? `<div class="product-card__price">${it.from ? 'מ-' : ''}${formatPrice(it.price)}</div>` : ''}
+      </div>
+    </div>`;
+}
+// A rail: optional heading row with a "see all" link, the scroller, and desktop arrows.
+function railHtml({ headTag = 'h2', title, sub = '', moreHref, moreText, cards }) {
+  return `
+        <div class="rail-head">
+          <${headTag} class="rail-title">${title}${sub ? `<span class="rail-sub">${sub}</span>` : ''}</${headTag}>
+          ${moreHref ? `<a class="rail-more" href="${moreHref}">${moreText} <i class="fas fa-chevron-left" aria-hidden="true"></i></a>` : ''}
+        </div>
+        <div class="rail">
+          <button type="button" class="rail-btn rail-btn--prev" data-dir="1" aria-label="הקודם"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+          <div class="related-products__grid">${cards}</div>
+          <button type="button" class="rail-btn rail-btn--next" data-dir="-1" aria-label="הבא"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+        </div>`;
+}
+
 // ---------------------------------------------------------------------------
 // Title / meta-description rules for every product page (and variant-group page).
 // ---------------------------------------------------------------------------
@@ -511,7 +577,7 @@ function generateProductPage(product, categories, allProducts, group) {
   //
   // Variant members are skipped as targets — their individual pages are redirect stubs
   // pointing at the group page, so a link there passes nothing.
-  const RELATED_COUNT = 4;
+  const RELATED_COUNT = 8;
   const related = (() => {
     const eligible = p => p.id !== product.id && !p.variantGroupId;
     let pool = allProducts.filter(p => eligible(p) && p.categorySlug === product.categorySlug);
@@ -530,27 +596,52 @@ function generateProductPage(product, categories, allProducts, group) {
       (_, k) => pool[(start + k) % pool.length]);
   })();
 
-  const relatedHtml = related.map(p => {
-    const rJpg = productImage(p);
-    const rThumb = webpVariant(rJpg, '-thumb.webp');
-    const rSlug = p.seoSlug || p.slug;  // English link when available, Hebrew name preserved as text
-    return `
-    <div class="product-card" style="min-width: 220px;">
-      <div class="product-card__image">
-        <a href="/products/${rSlug}/" aria-label="${p.name}">
-          <picture>
-            <source srcset="${rThumb}" type="image/webp">
-            <img src="${rJpg}" alt="${p.name}" loading="lazy" width="258" height="258"
-                 onerror="this.onerror=null;var s=this.parentElement.querySelector('source');if(s)s.remove();this.src='https://placehold.co/300x300/f0f2f5/5a6577?text=${encodeURIComponent((p.name || '').substring(0,15)).replace(/'/g, '%27')}'">
-          </picture>
-        </a>
-      </div>
-      <div class="product-card__body">
-        <h3 class="product-card__name"><a href="/products/${rSlug}/">${p.name}</a></h3>
-        ${p.saleNis ? `<div class="product-card__price">${formatPrice(p.saleNis)}</div>` : ''}
-      </div>
-    </div>`;
-  }).join('');
+  // English link when available, Hebrew name preserved as text
+  const asRailItem = p => ({ id: p.id, href: `/products/${p.seoSlug || p.slug}/`, name: p.name, img: productImage(p), price: p.saleNis });
+  // Same eight links, but items still waiting for a photo go to the end of the rail.
+  const relatedHtml = [...related].sort((a, b) => NO_PHOTO_IDS.has(a.id) - NO_PHOTO_IDS.has(b.id))
+    .map(p => railCardHtml(asRailItem(p))).join('');
+
+  // Cross-sell: three rails from three OTHER stores — the stores the same business
+  // customers also buy from (data/store-crosssell.json). Each shows up to XSELL_COUNT of
+  // that store's most-bought items, active, priced and with a real photo. The window
+  // rotates by product id (same reason as above: spread links, don't pile them on six
+  // pages). A grouped item stands for its group page.
+  const XSELL_COUNT = 6;
+  const sIx = storeIndex(categories, allProducts);
+  const myStore = sIx.storeOf.get(product.id);
+  const myRoot = myStore ? sIx.rootByStore.get(myStore) : null;
+  const xsellStores = myStore ? ((STORE_XSELL[myStore] || {}).related || []) : XSELL_DEFAULT;
+  const xsellRails = xsellStores.filter(s => s !== myStore).slice(0, 3).map(store => {
+    const rootCat = sIx.rootByStore.get(store);
+    if (!rootCat) return null;
+    const seen = new Set();
+    const pool = [];
+    const push = p => {
+      if (!p || p.id === product.id || sIx.storeOf.get(p.id) !== store) return;
+      if (!(p.saleNis > 0) || NO_PHOTO_IDS.has(p.id) || p.productStatus === 'clearance') return;
+      const g = p.variantGroupId != null ? GROUP_CARDS.get(p.variantGroupId) : null;
+      const it = g || asRailItem(p);
+      const key = g ? 'g' + p.variantGroupId : 'p' + p.id;
+      if (seen.has(key)) return;
+      seen.add(key);
+      pool.push(it);
+    };
+    ((STORE_XSELL[store] || {}).top || []).forEach(id => push(sIx.byId.get(id)));
+    // A store whose best-seller list is short gets filled from the rest of its shelf.
+    if (pool.length < XSELL_COUNT) allProducts.filter(p => sIx.storeOf.get(p.id) === store).sort((a, b) => a.id - b.id).forEach(push);
+    if (!pool.length) return null;
+    const start = product.id % pool.length;
+    const picks = Array.from({ length: Math.min(XSELL_COUNT, pool.length) }, (_, k) => pool[(start + k) % pool.length]);
+    const meta = STORES_META[store] || {};
+    return { name: meta.name || String(rootCat.name || '').trim(), tagline: meta.tagline || '', href: `/category/${store}/`, picks };
+  }).filter(Boolean);
+  const xsellHtml = xsellRails.length ? `
+      <div class="related-products related-products--xsell">
+        <h2 class="xsell-title">${myRoot && !(STORE_XSELL[myStore] || {}).fallback ? `עסקים שקונים ${String(myRoot.name || '').trim()} קונים אצלנו גם` : 'החנויות שעסקים מזמינים מהן הכי הרבה'}</h2>
+        ${xsellRails.map(r => `<section class="xrail">${railHtml({ headTag: 'h3', title: r.name, sub: r.tagline, moreHref: r.href, moreText: 'לכל החנות', cards: r.picks.map(railCardHtml).join('') })}
+        </section>`).join('')}
+      </div>` : '';
 
   // Vetted short copy (data/product-copy.json) wins over the CRM description (page + schema):
   // older CRM descriptions still carry claims removed on 30/09 (approvals, food contact…).
@@ -714,7 +805,7 @@ function generateProductPage(product, categories, allProducts, group) {
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="/css/style.min.css">
   <link rel="stylesheet" href="${HEADER_CSS_HREF}">
-  <link rel="stylesheet" href="/css/pages/product-detail.min.css?v=20260614a">
+  <link rel="stylesheet" href="/css/pages/product-detail.min.css?v=20261206a">
   <script type="application/ld+json">${jsonLd}</script>
   <script type="application/ld+json">${JSON.stringify({
     "@context": "https://schema.org",
@@ -811,17 +902,40 @@ function generateProductPage(product, categories, allProducts, group) {
       </div>
 
       ${related.length > 0 ? `
-      <div class="related-products">
-        <h2>מוצרים נוספים מ${categoryName}</h2>
-        <div class="related-products__grid">${relatedHtml}</div>
+      <div class="related-products">${railHtml({ title: `מוצרים נוספים מ${categoryName}`, moreHref: getCategoryUrl(product, categories), moreText: 'לכל המוצרים', cards: relatedHtml })}
       </div>
       ` : ''}
+      ${xsellHtml}
     </div>
   </section>
 
 ${SITE_FOOTER}
 
   <a href="https://wa.me/972549922492?text=שלום, אשמח לקבל הצעת מחיר" class="whatsapp-float" target="_blank" rel="noopener" aria-label="שלחו הודעה בוואטסאפ"><i class="fab fa-whatsapp"></i><span class="whatsapp-float__tooltip">צריכים עזרה? דברו איתנו</span></a>
+  <script>
+  // Rails at the bottom: desktop arrows scroll one view; each arrow hides at its end.
+  // RTL: "next" moves left, so it scrolls by a negative amount (data-dir=-1).
+  (function () {
+    var rails = document.querySelectorAll('.rail');
+    for (var i = 0; i < rails.length; i++) (function (rail) {
+      var grid = rail.querySelector('.related-products__grid');
+      if (!grid) return;
+      var sync = function () {
+        var max = grid.scrollWidth - grid.clientWidth, x = Math.abs(grid.scrollLeft);
+        rail.classList.toggle('is-start', x < 4);
+        rail.classList.toggle('is-end', max - x < 4);
+      };
+      rail.addEventListener('click', function (e) {
+        var b = e.target.closest('.rail-btn');
+        if (!b) return;
+        grid.scrollBy({ left: Number(b.getAttribute('data-dir')) * grid.clientWidth * 0.85, behavior: 'smooth' });
+      });
+      grid.addEventListener('scroll', sync, { passive: true });
+      window.addEventListener('resize', sync);
+      sync();
+    })(rails[i]);
+  })();
+  </script>
   <script src="/js/main.min.js?v=20260613"></script>
   <script src="/js/analytics.js?v=20260314"></script>
   <script src="/js/search.js?v=20260613"></script>
@@ -1110,6 +1224,20 @@ function main() {
     const members = groupMembers.get(gid);
     return { id: gid, name: def.name, axis: def.axis, seoSlug: def.seoSlug || (members[0].seoSlug || members[0].slug), groupImageUrl: def.groupImageUrl || null, seoTitle: def.seoTitle || null, seoMetaDesc: def.seoMetaDesc || null, seoImageAlt: def.seoImageAlt || null, reviews: def.reviews || [], variants: members };
   };
+  // Cross-sell rails link a grouped item to its group page, priced from its cheapest size.
+  for (const gid of activeGroupIds) {
+    const ctx = groupContext(gid);
+    const prices = ctx.variants.map(v => v.saleNis).filter(n => n > 0);
+    if (!prices.length) continue;
+    const min = Math.min(...prices);
+    GROUP_CARDS.set(gid, {
+      href: `/products/${ctx.seoSlug}/`,
+      name: ctx.name,
+      img: ctx.groupImageUrl || productImage(ctx.variants[0]),
+      price: min,
+      from: prices.some(n => n !== min),
+    });
+  }
 
   // Optional single-page mode: `--slug=<slug>` regenerates ONE product page
   // without wiping the products directory. Matches an item slug OR a group slug.
