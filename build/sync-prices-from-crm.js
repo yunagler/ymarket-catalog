@@ -196,6 +196,59 @@ function patchStorePages(changedIds, siteById) {
   return stats;
 }
 
+// Product pages carry rails of other products' cards ("more from this store" + three
+// cross-sell rails), so one price can show on hundreds of pages while only the item's own
+// page is regenerated. Patch those cards in place, card by card, like the store pages.
+// A card is <div class="product-card" data-id="…"> (one item) or data-group="…" (a variant
+// group, priced from its cheapest member, "מ-" when sizes differ). Same money format as
+// formatPrice() in build/generate-products.js.
+const nis = new Intl.NumberFormat('he-IL', { style: 'currency', currency: 'ILS', minimumFractionDigits: 0, maximumFractionDigits: 2 });
+const CARD_START = '<div class="product-card"';
+const CARD_RX = /^((?: data-id="(\d+)")?(?: data-group="(\d+)")?>[\s\S]*?<\/h3>\s*<div class="product-card__price">)([^<]*)(<\/div>)/;
+
+function patchProductRails(changedIds, site) {
+  const stats = { files: [], cards: 0 };
+  const byId = new Map(site.map(i => [i.id, i]));
+  const groupPrice = new Map();
+  for (const id of changedIds) {
+    const gid = byId.get(id) && byId.get(id).variantGroupId;
+    if (gid == null || groupPrice.has(gid)) continue;
+    const prices = site.filter(i => i.variantGroupId === gid).map(i => Number(i.saleNis)).filter(n => n > 0);
+    if (!prices.length) continue;
+    const min = Math.min(...prices);
+    groupPrice.set(gid, (prices.some(n => n !== min) ? 'מ-' : '') + nis.format(min));
+  }
+  const dir = path.join(ROOT, 'products');
+  if (!fs.existsSync(dir)) return stats;
+  for (const slug of fs.readdirSync(dir)) {
+    const file = path.join(dir, slug, 'index.html');
+    if (!fs.existsSync(file)) continue;
+    const html = fs.readFileSync(file, 'utf-8');
+    if (!html.includes(CARD_START)) continue;
+    const parts = html.split(CARD_START);
+    let touched = 0;
+    for (let k = 1; k < parts.length; k++) {
+      parts[k] = parts[k].replace(CARD_RX, (whole, head, id, gid, shown, tail) => {
+        let want = null;
+        if (gid != null) want = groupPrice.get(Number(gid)) || null;
+        else if (id != null && changedIds.has(Number(id))) {
+          const it = byId.get(Number(id));
+          if (it && Number(it.saleNis) > 0) want = nis.format(Number(it.saleNis));
+        }
+        if (want == null || want === shown) return whole;
+        touched++;
+        return head + want + tail;
+      });
+    }
+    if (touched) {
+      fs.writeFileSync(file, parts.join(CARD_START), 'utf-8');
+      stats.files.push(`products/${slug}/index.html`);
+      stats.cards += touched;
+    }
+  }
+  return stats;
+}
+
 async function main() {
   say(`## Nightly price sync · ${new Date().toISOString().slice(0, 16).replace('T', ' ')} UTC`);
   if (DRY) say('Mode: **dry run** (nothing written)');
@@ -314,6 +367,7 @@ async function main() {
   }
   const siteById = new Map(site.map(i => [i.id, i]));
   const storeStats = patchStorePages(new Set(changes.map(c => c.item.id)), siteById);
+  const railStats = patchProductRails(new Set(changes.map(c => c.item.id)), site);
   const priceById = new Map(site.map(i => [i.id, Number(i.saleNis)]));
   const railPatched = patchHomeRail(priceById);
   require('./generate-pricing').generatePricing();
@@ -322,12 +376,14 @@ async function main() {
   const files = changedFiles();
   const outside = files.filter(f => !ALLOWED.some(rx => rx.test(f)));
   const expectedPages = new Set([...pageSlugs].map(s => `products/${s}/index.html`));
+  // Product pages whose rail cards were patched are explained by the same price changes.
+  for (const f of railStats.files) expectedPages.add(f);
   // Store pages are patched card by card (only cards of changed items), so every store
   // page in the diff is explained by a price change; product pages must still match.
   const unexpectedPages = files.filter(f => f.startsWith('products/') && !expectedPages.has(f));
 
   say('');
-  say(`Regenerated: ${pageSlugs.size} product pages · store pages patched: ${storeStats.files} files / ${storeStats.cards} cards / ${storeStats.ldPrices} schema prices${storeStats.skipped ? ` (${storeStats.skipped} cards skipped: unknown encoding)` : ''} · homepage rail cards: ${railPatched} · price list`);
+  say(`Regenerated: ${pageSlugs.size} product pages · store pages patched: ${storeStats.files} files / ${storeStats.cards} cards / ${storeStats.ldPrices} schema prices${storeStats.skipped ? ` (${storeStats.skipped} cards skipped: unknown encoding)` : ''} · product-page rail cards: ${railStats.cards} on ${railStats.files.length} pages · homepage rail cards: ${railPatched} · price list`);
   say(`Files changed: ${files.length} (product pages ${files.filter(f => f.startsWith('products/')).length}, store pages ${files.filter(f => f.startsWith('category/')).length})`);
   if (outside.length) say(`Outside the allowed set: ${outside.slice(0, 20).join(', ')}`);
   if (unexpectedPages.length) say(`Product pages changed without a price change (${unexpectedPages.length}): ${unexpectedPages.slice(0, 15).join(', ')}`);

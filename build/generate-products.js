@@ -66,7 +66,7 @@ function railCardHtml(it) {
   const thumb = webpVariant(it.img, '-thumb.webp');
   const fallbackText = encodeURIComponent((it.name || '').substring(0, 15)).replace(/'/g, '%27');
   return `
-    <div class="product-card"${it.id ? ` data-id="${it.id}"` : ''}>
+    <div class="product-card"${it.id ? ` data-id="${it.id}"` : ''}${it.gid != null ? ` data-group="${it.gid}"` : ''}>
       <div class="product-card__image">
         <a href="${it.href}" aria-label="${escAttr(it.name)}">
           <picture>
@@ -1231,6 +1231,7 @@ function main() {
     if (!prices.length) continue;
     const min = Math.min(...prices);
     GROUP_CARDS.set(gid, {
+      gid,
       href: `/products/${ctx.seoSlug}/`,
       name: ctx.name,
       img: ctx.groupImageUrl || productImage(ctx.variants[0]),
