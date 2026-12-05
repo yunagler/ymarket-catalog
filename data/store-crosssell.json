@@ -1,11 +1,11 @@
 {
- "_about": "Cross-sell rails on product pages: for each store, the 3 other stores that the same business customers also bought from (12 months of invoices, branches merged into their parent company), and the store's most-bought items by distinct customers. Stores with too few customers ('fallback': true) show the stores most businesses buy from, under a neutral heading. Built 06/12/2026 from the CRM; no customer data in this file. 'default' = the stores most businesses buy from, for items that sit in no store.",
+ "_about": "Cross-sell rails on product pages: for each store, the two other stores most of its business customers also buy from, plus the store with the strongest tie beyond sheer size (lift = co-purchase share / the other store's base share, pairs with 3+ shared customers, other store with 10+ customers). 12 months of invoices, branches merged into their parent company; 'top' = the store's most-bought items by distinct customers. Stores with too few customers ('fallback': true) show the stores most businesses buy from, under a neutral heading; 'default' serves items that sit in no store. Built 06/12/2026 from the CRM; no customer data in this file.",
  "stores": {
   "home-delivery-stock-deals": {
    "related": [
     "food-packaging-delivery-solutions",
     "bulk-paper-towel-office-supplies",
-    "safety-ppe-equipment-for-business"
+    "professional-cleaning-cloths-microfiber"
    ],
    "top": [
     943,
@@ -16,7 +16,7 @@
    "related": [
     "bulk-paper-towel-office-supplies",
     "food-packaging-delivery-solutions",
-    "industrial-cleaning-supplies-wholesale"
+    "institutional-cleaning-tools-equipment"
    ],
    "top": [
     18,
@@ -37,7 +37,7 @@
    "related": [
     "industrial-cleaning-supplies-wholesale",
     "professional-cleaning-cloths-microfiber",
-    "safety-ppe-equipment-for-business"
+    "personal-hygiene-products-wholesale"
    ],
    "top": [
     250,
@@ -58,7 +58,7 @@
    "related": [
     "bulk-paper-towel-office-supplies",
     "food-packaging-delivery-solutions",
-    "industrial-cleaning-supplies-wholesale"
+    "personal-hygiene-products-wholesale"
    ],
    "top": [
     934,
@@ -79,7 +79,7 @@
    "related": [
     "bulk-paper-towel-office-supplies",
     "food-packaging-delivery-solutions",
-    "safety-ppe-equipment-for-business"
+    "institutional-cleaning-tools-equipment"
    ],
    "top": [
     82,
@@ -100,7 +100,7 @@
    "related": [
     "bulk-paper-towel-office-supplies",
     "safety-ppe-equipment-for-business",
-    "industrial-cleaning-supplies-wholesale"
+    "disposable-catering-food-service"
    ],
    "top": [
     67,
@@ -121,7 +121,7 @@
    "related": [
     "bulk-paper-towel-office-supplies",
     "industrial-cleaning-supplies-wholesale",
-    "food-packaging-delivery-solutions"
+    "institutional-cleaning-tools-equipment"
    ],
    "top": [
     167,
@@ -142,7 +142,7 @@
    "related": [
     "food-packaging-delivery-solutions",
     "bulk-paper-towel-office-supplies",
-    "industrial-cleaning-supplies-wholesale"
+    "office-coffee-breakroom-supplies"
    ],
    "top": [
     262,
@@ -163,7 +163,7 @@
    "related": [
     "safety-ppe-equipment-for-business",
     "food-packaging-delivery-solutions",
-    "bulk-paper-towel-office-supplies"
+    "heavy-duty-garbage-bags-wholesale"
    ],
    "top": [
     803,
@@ -181,7 +181,7 @@
    "related": [
     "food-packaging-delivery-solutions",
     "safety-ppe-equipment-for-business",
-    "industrial-cleaning-supplies-wholesale"
+    "professional-cleaning-cloths-microfiber"
    ],
    "top": [
     648,
@@ -202,7 +202,7 @@
    "related": [
     "food-packaging-delivery-solutions",
     "bulk-paper-towel-office-supplies",
-    "safety-ppe-equipment-for-business"
+    "institutional-cleaning-tools-equipment"
    ],
    "top": [
     212,
@@ -222,7 +222,7 @@
    "related": [
     "food-packaging-delivery-solutions",
     "bulk-paper-towel-office-supplies",
-    "heavy-duty-garbage-bags-wholesale"
+    "disposable-catering-food-service"
    ],
    "top": [
     304,
@@ -243,7 +243,7 @@
    "related": [
     "safety-ppe-equipment-for-business",
     "food-packaging-delivery-solutions",
-    "bulk-paper-towel-office-supplies"
+    "institutional-cleaning-tools-equipment"
    ],
    "top": [
     753,
@@ -295,7 +295,7 @@
    "related": [
     "bulk-paper-towel-office-supplies",
     "heavy-duty-garbage-bags-wholesale",
-    "food-packaging-delivery-solutions"
+    "institutional-cleaning-tools-equipment"
    ],
    "top": [
     49,
