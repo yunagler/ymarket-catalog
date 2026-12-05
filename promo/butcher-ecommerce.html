@@ -95,7 +95,7 @@ body{font-family:'Heebo',sans-serif;direction:rtl;background:var(--bg);color:var
 .mob-bar a{display:block;width:100%;padding:12px;background:var(--green);color:#fff;border-radius:10px;text-align:center;font-weight:700;font-size:.88rem;text-decoration:none}
 @media(max-width:768px){.mob-bar{display:block}body{padding-bottom:62px}}
 </style>
-  <link rel="stylesheet" href="/css/site-header.css?v=202608152032">
+  <link rel="stylesheet" href="/css/site-header.css?v=202612060150">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 <body>
@@ -327,30 +327,50 @@ body{font-family:'Heebo',sans-serif;direction:rtl;background:var(--bg);color:var
         <img src="/images/logo/logo-dark-2x.png" alt="וואי מרקט" height="44" style="height:44px;width:auto;">
       </a>
       <nav class="nav" aria-label="ניווט ראשי">
-        <div class="nav__item"><a href="/" class="nav__link">דף הבית</a></div>
         <div class="nav__item">
-          <a href="/catalog" class="nav__link">מוצרים <i class="fas fa-chevron-down"></i></a>
-          <div class="mega-menu">
+          <a href="/catalog" class="nav__link">חנויות <i class="fas fa-chevron-down"></i></a>
+          <div class="mega-menu mega-menu--stores">
+            <a href="/catalog" class="mega-menu__all">כל הקטלוג, כל 17 החנויות <i class="fas fa-chevron-left"></i></a>
             <div class="mega-menu__grid">
-              <a href="/category/industrial-cleaning-supplies-wholesale/" class="mega-menu__cat"><i class="fas fa-spray-can"></i> חומרי ניקוי</a>
-              <a href="/category/bulk-paper-towel-office-supplies/" class="mega-menu__cat"><i class="fas fa-toilet-paper"></i> מוצרי נייר</a>
-              <a href="/category/disposable-catering-food-service/" class="mega-menu__cat"><i class="fas fa-utensils"></i> חד פעמי</a>
-              <a href="/category/food-packaging-delivery-solutions/" class="mega-menu__cat"><i class="fas fa-box-open"></i> אריזות מזון</a>
-              <a href="/category/heavy-duty-garbage-bags-wholesale/" class="mega-menu__cat"><i class="fas fa-trash-alt"></i> שקיות אשפה</a>
-              <a href="/category/professional-cleaning-cloths-microfiber/" class="mega-menu__cat"><i class="fas fa-tshirt"></i> טקסטיל ומטליות</a>
-              <a href="/category/office-coffee-breakroom-supplies/" class="mega-menu__cat"><i class="fas fa-coffee"></i> קפה וכיבוד</a>
-              <a href="/category/safety-ppe-equipment-for-business/" class="mega-menu__cat"><i class="fas fa-hard-hat"></i> בטיחות ומיגון</a>
-              <a href="/category/office-supplies-wholesale-business/" class="mega-menu__cat"><i class="fas fa-pen"></i> ציוד משרדי</a>
-              <a href="/category/maintenance-technical-equipment-wholesale/" class="mega-menu__cat"><i class="fas fa-wrench"></i> ציוד טכני</a>
-              <a href="/category/warehouse-packaging-supplies-wholesale/" class="mega-menu__cat"><i class="fas fa-tape"></i> אריזה ולוגיסטיקה</a>
-              <a href="/category/first-aid-medical-equipment-business/" class="mega-menu__cat"><i class="fas fa-first-aid"></i> עזרה ראשונה</a>
-              <a href="/category/personal-hygiene-products-wholesale/" class="mega-menu__cat"><i class="fas fa-pump-soap"></i> טואלטיקה</a>
-              <a href="/category/institutional-cleaning-tools-equipment/" class="mega-menu__cat"><i class="fas fa-tools"></i> ציוד משקי</a>
+              <a href="/category/safety-ppe-equipment-for-business/" class="mega-menu__cat"><i class="fas fa-hard-hat"></i> <span class="mega-menu__txt"><span class="mega-menu__name">המיגון</span> <span class="mega-menu__what">בטיחות ומיגון</span></span></a>
+              <a href="/category/food-packaging-delivery-solutions/" class="mega-menu__cat"><i class="fas fa-box-open"></i> <span class="mega-menu__txt"><span class="mega-menu__name">הטייק אווי</span> <span class="mega-menu__what">אריזות מזון</span></span></a>
+              <a href="/category/bulk-paper-towel-office-supplies/" class="mega-menu__cat"><i class="fas fa-toilet-paper"></i> <span class="mega-menu__txt"><span class="mega-menu__name">הנייריה</span> <span class="mega-menu__what">מוצרי נייר</span></span></a>
+              <a href="/category/industrial-cleaning-supplies-wholesale/" class="mega-menu__cat"><i class="fas fa-spray-can"></i> <span class="mega-menu__txt"><span class="mega-menu__name">הכימאי</span> <span class="mega-menu__what">חומרי ניקוי</span></span></a>
+              <a href="/category/heavy-duty-garbage-bags-wholesale/" class="mega-menu__cat"><i class="fas fa-trash-alt"></i> <span class="mega-menu__txt"><span class="mega-menu__name">חדר האשפה</span> <span class="mega-menu__what">שקיות אשפה</span></span></a>
+              <a href="/category/office-supplies-wholesale-business/" class="mega-menu__cat"><i class="fas fa-pen"></i> <span class="mega-menu__txt"><span class="mega-menu__name">המשרד</span> <span class="mega-menu__what">ציוד משרדי</span></span></a>
+              <a href="/category/professional-cleaning-cloths-microfiber/" class="mega-menu__cat"><i class="fas fa-tshirt"></i> <span class="mega-menu__txt"><span class="mega-menu__name">המטלית</span> <span class="mega-menu__what">טקסטיל ומטליות</span></span></a>
+              <a href="/category/disposable-catering-food-service/" class="mega-menu__cat"><i class="fas fa-utensils"></i> <span class="mega-menu__txt"><span class="mega-menu__name">האירוח</span> <span class="mega-menu__what">חד פעמי</span></span></a>
+              <a href="/category/personal-hygiene-products-wholesale/" class="mega-menu__cat"><i class="fas fa-pump-soap"></i> <span class="mega-menu__txt"><span class="mega-menu__name">הטואלטיקה</span> <span class="mega-menu__what">סבון ומוצרי היגיינה</span></span></a>
+              <a href="/category/office-coffee-breakroom-supplies/" class="mega-menu__cat"><i class="fas fa-coffee"></i> <span class="mega-menu__txt"><span class="mega-menu__name">המטבחון</span> <span class="mega-menu__what">קפה וכיבוד</span></span></a>
+              <a href="/category/warehouse-packaging-supplies-wholesale/" class="mega-menu__cat"><i class="fas fa-tape"></i> <span class="mega-menu__txt"><span class="mega-menu__name">המחסן</span> <span class="mega-menu__what">אריזה ולוגיסטיקה</span></span></a>
+              <a href="/category/institutional-cleaning-tools-equipment/" class="mega-menu__cat"><i class="fas fa-tools"></i> <span class="mega-menu__txt"><span class="mega-menu__name">הארגז של המנקה</span> <span class="mega-menu__what">ציוד משקי וכלי ניקיון</span></span></a>
+              <a href="/category/home-delivery-stock-deals/" class="mega-menu__cat"><i class="fas fa-tags"></i> <span class="mega-menu__txt"><span class="mega-menu__name">הסטוק</span> <span class="mega-menu__what">מבצעי סטוק</span></span></a>
+              <a href="/category/maintenance-technical-equipment-wholesale/" class="mega-menu__cat"><i class="fas fa-wrench"></i> <span class="mega-menu__txt"><span class="mega-menu__name">האחזקה</span> <span class="mega-menu__what">ציוד טכני</span></span></a>
+              <a href="/category/first-aid-medical-equipment-business/" class="mega-menu__cat"><i class="fas fa-first-aid"></i> <span class="mega-menu__txt"><span class="mega-menu__name">עזרה ראשונה</span> <span class="mega-menu__what">ציוד עזרה ראשונה</span></span></a>
+              <a href="/category/institutional-textiles-bedding-wholesale/" class="mega-menu__cat"><i class="fas fa-bed"></i> <span class="mega-menu__txt"><span class="mega-menu__name">הטקסטיל</span> <span class="mega-menu__what">טקסטיל מוסדי ומצעים</span></span></a>
+              <a href="/category/reusable-serving-tools/" class="mega-menu__cat"><i class="fas fa-kitchen-set"></i> <span class="mega-menu__txt"><span class="mega-menu__name">כלי ההגשה</span> <span class="mega-menu__what">כלי הגשה רב פעמיים</span></span></a>
             </div>
           </div>
         </div>
+        <div class="nav__item">
+          <a href="/business/" class="nav__link">לפי סוג עסק <i class="fas fa-chevron-down"></i></a>
+          <div class="mega-menu mega-menu--biz">
+            <a href="/business/" class="mega-menu__all">כל סוגי העסקים <i class="fas fa-chevron-left"></i></a>
+            <div class="mega-menu__grid">
+              <a href="/business/butcher-shops/" class="mega-menu__cat"><i class="fas fa-drumstick-bite"></i> קצביות ואטליזים</a>
+              <a href="/business/restaurants-cafes/" class="mega-menu__cat"><i class="fas fa-utensils"></i> מסעדות ובתי קפה</a>
+              <a href="/business/cleaning-companies/" class="mega-menu__cat"><i class="fas fa-broom"></i> חברות ניקיון ואחזקה</a>
+              <a href="/business/clinics/" class="mega-menu__cat"><i class="fas fa-stethoscope"></i> מרפאות וקליניקות</a>
+              <a href="/business/offices/" class="mega-menu__cat"><i class="fas fa-building"></i> משרדים</a>
+              <a href="/business/supermarkets/" class="mega-menu__cat"><i class="fas fa-basket-shopping"></i> סופרים ומכולות</a>
+              <a href="/business/sports-centers-pools/" class="mega-menu__cat"><i class="fas fa-person-swimming"></i> מרכזי ספורט ובריכות</a>
+              <a href="/business/kindergartens/" class="mega-menu__cat"><i class="fas fa-children"></i> גנים ומעונות</a>
+              <a href="/synagogue-supplies/" class="mega-menu__cat"><i class="fas fa-star-of-david"></i> בתי כנסת</a>
+            </div>
+          </div>
+        </div>
+        <div class="nav__item"><a href="/blog" class="nav__link">בלוג ומדריכים</a></div>
         <div class="nav__item"><a href="/about" class="nav__link">אודות</a></div>
-        <div class="nav__item"><a href="/blog" class="nav__link">בלוג</a></div>
         <div class="nav__item"><a href="/contact" class="nav__link">צרו קשר</a></div>
       </nav>
       <div class="header__actions">

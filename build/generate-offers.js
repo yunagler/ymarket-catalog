@@ -6,7 +6,7 @@
  *
  * Reads data/offers.json (what is in each kit) and data/products.json (names, prices,
  * images — the single catalog source) and writes offer/<slug>/index.html plus
- * offer/sitemap-offer.xml.
+ * (no sitemap since 06/12/2026: the pages are noindex ad landings).
  *
  * Header and footer are inlined from includes/site-header.html / site-footer.html —
  * the same sources build_header.py / build_footer.py distribute, so a later build run
@@ -30,6 +30,8 @@ const { offers } = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/offers.json'
 const header = fs.readFileSync(path.join(ROOT, 'includes/site-header.html'), 'utf8').trim()
 const footer = fs.readFileSync(path.join(ROOT, 'includes/site-footer.html'), 'utf8').trim()
 const byId = new Map(products.items.map(i => [i.id, i]))
+// Header CSS: the cache-busting version build_header_css.py last stamped on index.html
+const HEADER_CSS_HREF = (fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8').match(/\/css\/site-header\.css\?v=[\w.-]+/) || ['/css/site-header.css'])[0]
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
 const nis = n => '₪' + Number(n).toLocaleString('he-IL', { maximumFractionDigits: 2 })
@@ -66,6 +68,8 @@ function buildOffer(o) {
   <title>${esc(o.title)} | וואי מרקט</title>
   <meta name="description" content="${esc(o.sub)}">
   <link rel="canonical" href="${url}">
+  <!-- Ad landing page only (06/12/2026): the kit is also on /business/<segment>/, which is the page meant for search -->
+  <meta name="robots" content="noindex, follow">
   <meta property="og:type" content="website">
   <meta property="og:title" content="${esc(o.title)}">
   <meta property="og:description" content="${esc(o.sub)}">
@@ -81,7 +85,7 @@ function buildOffer(o) {
   <link rel="stylesheet" href="/css/layout.css">
   <link rel="stylesheet" href="/css/responsive.css">
   <link rel="stylesheet" href="/css/new-header.css?v=202604112025">
-  <link rel="stylesheet" href="/css/site-header.css?v=202608152032">
+  <link rel="stylesheet" href="${HEADER_CSS_HREF}">
   <style>
     .ofr{max-width:960px;margin:0 auto;padding:32px 16px 64px}
     .ofr-hero{background:#1B3A5C;color:#fff;border-radius:16px;padding:32px 24px;margin-bottom:24px}
@@ -202,8 +206,5 @@ for (const o of offers) {
   urls.push(`${SITE}/offer/${o.slug}/`)
   written++
 }
-const today = new Date().toISOString().slice(0, 10)
-fs.writeFileSync(path.join(ROOT, 'offer', 'sitemap-offer.xml'),
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-  urls.map(u => `  <url><loc>${u}</loc><lastmod>${today}</lastmod></url>`).join('\n') + '\n</urlset>\n', 'utf8')
-console.log(`offers: ${written} page(s) → offer/, sitemap → offer/sitemap-offer.xml`)
+// No sitemap: these pages are noindex (ad landing pages); /business/ pages carry the kits for search.
+console.log(`offers: ${written} page(s) → offer/ (noindex, no sitemap)`)

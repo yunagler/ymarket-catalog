@@ -6,6 +6,8 @@
   <title>ערכת האטליז — כל מה שהדלפק צריך, בהזמנה אחת | וואי מרקט</title>
   <meta name="description" content="ניילון נצמד, מגשים, צלופן, שקיות וכפפות — הערכה שאטליזים שעובדים איתנו מזמינים שוב ושוב, מגיעה עד הדלת בהזמנה אחת.">
   <link rel="canonical" href="https://ymarket.co.il/offer/butcher-kit/">
+  <!-- Ad landing page only (06/12/2026): the kit is also on /business/<segment>/, which is the page meant for search -->
+  <meta name="robots" content="noindex, follow">
   <meta property="og:type" content="website">
   <meta property="og:title" content="ערכת האטליז — כל מה שהדלפק צריך, בהזמנה אחת">
   <meta property="og:description" content="ניילון נצמד, מגשים, צלופן, שקיות וכפפות — הערכה שאטליזים שעובדים איתנו מזמינים שוב ושוב, מגיעה עד הדלת בהזמנה אחת.">
@@ -21,7 +23,7 @@
   <link rel="stylesheet" href="/css/layout.css">
   <link rel="stylesheet" href="/css/responsive.css">
   <link rel="stylesheet" href="/css/new-header.css?v=202604112025">
-  <link rel="stylesheet" href="/css/site-header.css?v=202608152032">
+  <link rel="stylesheet" href="/css/site-header.css?v=202612060150">
   <style>
     .ofr{max-width:960px;margin:0 auto;padding:32px 16px 64px}
     .ofr-hero{background:#1B3A5C;color:#fff;border-radius:16px;padding:32px 24px;margin-bottom:24px}
@@ -85,30 +87,50 @@
         <img src="/images/logo/logo-dark-2x.png" alt="וואי מרקט" height="44" style="height:44px;width:auto;">
       </a>
       <nav class="nav" aria-label="ניווט ראשי">
-        <div class="nav__item"><a href="/" class="nav__link">דף הבית</a></div>
         <div class="nav__item">
-          <a href="/catalog" class="nav__link">מוצרים <i class="fas fa-chevron-down"></i></a>
-          <div class="mega-menu">
+          <a href="/catalog" class="nav__link">חנויות <i class="fas fa-chevron-down"></i></a>
+          <div class="mega-menu mega-menu--stores">
+            <a href="/catalog" class="mega-menu__all">כל הקטלוג, כל 17 החנויות <i class="fas fa-chevron-left"></i></a>
             <div class="mega-menu__grid">
-              <a href="/category/industrial-cleaning-supplies-wholesale/" class="mega-menu__cat"><i class="fas fa-spray-can"></i> חומרי ניקוי</a>
-              <a href="/category/bulk-paper-towel-office-supplies/" class="mega-menu__cat"><i class="fas fa-toilet-paper"></i> מוצרי נייר</a>
-              <a href="/category/disposable-catering-food-service/" class="mega-menu__cat"><i class="fas fa-utensils"></i> חד פעמי</a>
-              <a href="/category/food-packaging-delivery-solutions/" class="mega-menu__cat"><i class="fas fa-box-open"></i> אריזות מזון</a>
-              <a href="/category/heavy-duty-garbage-bags-wholesale/" class="mega-menu__cat"><i class="fas fa-trash-alt"></i> שקיות אשפה</a>
-              <a href="/category/professional-cleaning-cloths-microfiber/" class="mega-menu__cat"><i class="fas fa-tshirt"></i> טקסטיל ומטליות</a>
-              <a href="/category/office-coffee-breakroom-supplies/" class="mega-menu__cat"><i class="fas fa-coffee"></i> קפה וכיבוד</a>
-              <a href="/category/safety-ppe-equipment-for-business/" class="mega-menu__cat"><i class="fas fa-hard-hat"></i> בטיחות ומיגון</a>
-              <a href="/category/office-supplies-wholesale-business/" class="mega-menu__cat"><i class="fas fa-pen"></i> ציוד משרדי</a>
-              <a href="/category/maintenance-technical-equipment-wholesale/" class="mega-menu__cat"><i class="fas fa-wrench"></i> ציוד טכני</a>
-              <a href="/category/warehouse-packaging-supplies-wholesale/" class="mega-menu__cat"><i class="fas fa-tape"></i> אריזה ולוגיסטיקה</a>
-              <a href="/category/first-aid-medical-equipment-business/" class="mega-menu__cat"><i class="fas fa-first-aid"></i> עזרה ראשונה</a>
-              <a href="/category/personal-hygiene-products-wholesale/" class="mega-menu__cat"><i class="fas fa-pump-soap"></i> טואלטיקה</a>
-              <a href="/category/institutional-cleaning-tools-equipment/" class="mega-menu__cat"><i class="fas fa-tools"></i> ציוד משקי</a>
+              <a href="/category/safety-ppe-equipment-for-business/" class="mega-menu__cat"><i class="fas fa-hard-hat"></i> <span class="mega-menu__txt"><span class="mega-menu__name">המיגון</span> <span class="mega-menu__what">בטיחות ומיגון</span></span></a>
+              <a href="/category/food-packaging-delivery-solutions/" class="mega-menu__cat"><i class="fas fa-box-open"></i> <span class="mega-menu__txt"><span class="mega-menu__name">הטייק אווי</span> <span class="mega-menu__what">אריזות מזון</span></span></a>
+              <a href="/category/bulk-paper-towel-office-supplies/" class="mega-menu__cat"><i class="fas fa-toilet-paper"></i> <span class="mega-menu__txt"><span class="mega-menu__name">הנייריה</span> <span class="mega-menu__what">מוצרי נייר</span></span></a>
+              <a href="/category/industrial-cleaning-supplies-wholesale/" class="mega-menu__cat"><i class="fas fa-spray-can"></i> <span class="mega-menu__txt"><span class="mega-menu__name">הכימאי</span> <span class="mega-menu__what">חומרי ניקוי</span></span></a>
+              <a href="/category/heavy-duty-garbage-bags-wholesale/" class="mega-menu__cat"><i class="fas fa-trash-alt"></i> <span class="mega-menu__txt"><span class="mega-menu__name">חדר האשפה</span> <span class="mega-menu__what">שקיות אשפה</span></span></a>
+              <a href="/category/office-supplies-wholesale-business/" class="mega-menu__cat"><i class="fas fa-pen"></i> <span class="mega-menu__txt"><span class="mega-menu__name">המשרד</span> <span class="mega-menu__what">ציוד משרדי</span></span></a>
+              <a href="/category/professional-cleaning-cloths-microfiber/" class="mega-menu__cat"><i class="fas fa-tshirt"></i> <span class="mega-menu__txt"><span class="mega-menu__name">המטלית</span> <span class="mega-menu__what">טקסטיל ומטליות</span></span></a>
+              <a href="/category/disposable-catering-food-service/" class="mega-menu__cat"><i class="fas fa-utensils"></i> <span class="mega-menu__txt"><span class="mega-menu__name">האירוח</span> <span class="mega-menu__what">חד פעמי</span></span></a>
+              <a href="/category/personal-hygiene-products-wholesale/" class="mega-menu__cat"><i class="fas fa-pump-soap"></i> <span class="mega-menu__txt"><span class="mega-menu__name">הטואלטיקה</span> <span class="mega-menu__what">סבון ומוצרי היגיינה</span></span></a>
+              <a href="/category/office-coffee-breakroom-supplies/" class="mega-menu__cat"><i class="fas fa-coffee"></i> <span class="mega-menu__txt"><span class="mega-menu__name">המטבחון</span> <span class="mega-menu__what">קפה וכיבוד</span></span></a>
+              <a href="/category/warehouse-packaging-supplies-wholesale/" class="mega-menu__cat"><i class="fas fa-tape"></i> <span class="mega-menu__txt"><span class="mega-menu__name">המחסן</span> <span class="mega-menu__what">אריזה ולוגיסטיקה</span></span></a>
+              <a href="/category/institutional-cleaning-tools-equipment/" class="mega-menu__cat"><i class="fas fa-tools"></i> <span class="mega-menu__txt"><span class="mega-menu__name">הארגז של המנקה</span> <span class="mega-menu__what">ציוד משקי וכלי ניקיון</span></span></a>
+              <a href="/category/home-delivery-stock-deals/" class="mega-menu__cat"><i class="fas fa-tags"></i> <span class="mega-menu__txt"><span class="mega-menu__name">הסטוק</span> <span class="mega-menu__what">מבצעי סטוק</span></span></a>
+              <a href="/category/maintenance-technical-equipment-wholesale/" class="mega-menu__cat"><i class="fas fa-wrench"></i> <span class="mega-menu__txt"><span class="mega-menu__name">האחזקה</span> <span class="mega-menu__what">ציוד טכני</span></span></a>
+              <a href="/category/first-aid-medical-equipment-business/" class="mega-menu__cat"><i class="fas fa-first-aid"></i> <span class="mega-menu__txt"><span class="mega-menu__name">עזרה ראשונה</span> <span class="mega-menu__what">ציוד עזרה ראשונה</span></span></a>
+              <a href="/category/institutional-textiles-bedding-wholesale/" class="mega-menu__cat"><i class="fas fa-bed"></i> <span class="mega-menu__txt"><span class="mega-menu__name">הטקסטיל</span> <span class="mega-menu__what">טקסטיל מוסדי ומצעים</span></span></a>
+              <a href="/category/reusable-serving-tools/" class="mega-menu__cat"><i class="fas fa-kitchen-set"></i> <span class="mega-menu__txt"><span class="mega-menu__name">כלי ההגשה</span> <span class="mega-menu__what">כלי הגשה רב פעמיים</span></span></a>
             </div>
           </div>
         </div>
+        <div class="nav__item">
+          <a href="/business/" class="nav__link">לפי סוג עסק <i class="fas fa-chevron-down"></i></a>
+          <div class="mega-menu mega-menu--biz">
+            <a href="/business/" class="mega-menu__all">כל סוגי העסקים <i class="fas fa-chevron-left"></i></a>
+            <div class="mega-menu__grid">
+              <a href="/business/butcher-shops/" class="mega-menu__cat"><i class="fas fa-drumstick-bite"></i> קצביות ואטליזים</a>
+              <a href="/business/restaurants-cafes/" class="mega-menu__cat"><i class="fas fa-utensils"></i> מסעדות ובתי קפה</a>
+              <a href="/business/cleaning-companies/" class="mega-menu__cat"><i class="fas fa-broom"></i> חברות ניקיון ואחזקה</a>
+              <a href="/business/clinics/" class="mega-menu__cat"><i class="fas fa-stethoscope"></i> מרפאות וקליניקות</a>
+              <a href="/business/offices/" class="mega-menu__cat"><i class="fas fa-building"></i> משרדים</a>
+              <a href="/business/supermarkets/" class="mega-menu__cat"><i class="fas fa-basket-shopping"></i> סופרים ומכולות</a>
+              <a href="/business/sports-centers-pools/" class="mega-menu__cat"><i class="fas fa-person-swimming"></i> מרכזי ספורט ובריכות</a>
+              <a href="/business/kindergartens/" class="mega-menu__cat"><i class="fas fa-children"></i> גנים ומעונות</a>
+              <a href="/synagogue-supplies/" class="mega-menu__cat"><i class="fas fa-star-of-david"></i> בתי כנסת</a>
+            </div>
+          </div>
+        </div>
+        <div class="nav__item"><a href="/blog" class="nav__link">בלוג ומדריכים</a></div>
         <div class="nav__item"><a href="/about" class="nav__link">אודות</a></div>
-        <div class="nav__item"><a href="/blog" class="nav__link">בלוג</a></div>
         <div class="nav__item"><a href="/contact" class="nav__link">צרו קשר</a></div>
       </nav>
       <div class="header__actions">
@@ -175,7 +197,7 @@
             <div class="ofr-item__sum">₪207</div>
           </li>
           <li class="ofr-item">
-            <img src="/items/846.jpg?v=1775663625175" alt="נוזל כלים 18% - 4 ליטר BLINX" width="64" height="64" loading="lazy">
+            <img src="/items/863.jpg" alt="נוזל כלים 18% - 4 ליטר BLINX" width="64" height="64" loading="lazy">
             <div class="ofr-item__name"><a href="/products/%D7%A0%D7%95%D7%96%D7%9C-%D7%9B%D7%9C%D7%99%D7%9D-18-4-%D7%9C%D7%99%D7%98%D7%A8-BLINX">נוזל כלים 18% - 4 ליטר BLINX</a></div>
             <div class="ofr-item__qty">× 3</div>
             <div class="ofr-item__sum">₪66</div>
@@ -293,12 +315,13 @@
     </div>
   </footer>
   <script>(function(){if(!matchMedia("(max-width:768px)").matches)return;document.querySelectorAll(".footer__col h4").forEach(function(h){h.setAttribute("role","button");h.setAttribute("tabindex","0");h.addEventListener("click",function(){h.parentElement.classList.toggle("is-open")});});})();</script>
+  <script>(function(){if(!matchMedia("(max-width:768px)").matches)return;document.querySelectorAll(".footer__col h4").forEach(function(h){h.setAttribute("role","button");h.setAttribute("tabindex","0");h.addEventListener("click",function(){h.parentElement.classList.toggle("is-open")});});})();</script>
 
   <script src="/js/main.min.js"></script>
   <script src="/js/analytics.min.js"></script>
   <script>
     (function () {
-      var KIT = [{"id":708,"name":"נילון נצמד מכונה - 6 ק\"ג","price":75,"unit":"","imageUrl":"/items/724.jpg?v=1772920828702","slug":"נילון-נצמד-מכונה-6-ק-ג","quantity":4},{"id":19,"name":"נטריל שחור (Perfect) - מידה L - (100 יח) - ללא אבקה","price":18,"unit":"","imageUrl":"/items/35.jpg?v=1772913409257","slug":"נטריל-שחור-Perfect-מידה-L-100-יח-ללא-אבקה","quantity":10},{"id":803,"name":"שקיות שקילה נילון 35*25 ל - 1 ק\"ג","price":14,"unit":"","imageUrl":"/items/820.jpg?v=1772921644534","slug":"שקיות-שקילה-נילון-35-25-ל-1-ק-ג","quantity":10},{"id":899,"name":"צלופן להפרדה 40*30 5 ק\"ג","price":149,"unit":"","imageUrl":"/items/916.jpg?v=1772922596629","slug":"צלופן-להפרדה-40-30-5-ק-ג","quantity":2},{"id":889,"name":"מגש קלקר סופג שחור - שניצל 500 יח'","price":200,"unit":"","imageUrl":"/items/906.jpg?v=1772922393670","slug":"מגש-קלקר-סופג-שחור-שניצל-500-יח","quantity":2},{"id":648,"name":"נייר תעשייתי Blinx 28 ס\"מ","price":69,"unit":"","imageUrl":"/items/664.jpg?v=1780512740930","slug":"נייר-תעשייתי-Blinx-28-ס-מ","quantity":3},{"id":846,"name":"נוזל כלים 18% - 4 ליטר BLINX","price":22,"unit":"","imageUrl":"/items/846.jpg?v=1775663625175","slug":"נוזל-כלים-18-4-ליטר-BLINX","quantity":3},{"id":728,"name":"שקיות גופיה לבן נקי - 15 ק\"ג 30*60 (גדול)","price":210,"unit":"","imageUrl":"/items/744.jpg?v=1772921021252","slug":"שקיות-גופיה-לבן-נקי-15-ק-ג-30-60-גדול","quantity":1},{"id":710,"name":"מגש קלקר רגיל שחור - כרעיים 600 יח'","price":236,"unit":"","imageUrl":"/items/726.jpg?v=1772920860432","slug":"מגש-קלקר-רגיל-שחור-כרעיים-600-יח","quantity":1}];
+      var KIT = [{"id":708,"name":"נילון נצמד מכונה - 6 ק\"ג","price":75,"unit":"","imageUrl":"/items/724.jpg?v=1772920828702","slug":"נילון-נצמד-מכונה-6-ק-ג","quantity":4},{"id":19,"name":"נטריל שחור (Perfect) - מידה L - (100 יח) - ללא אבקה","price":18,"unit":"","imageUrl":"/items/35.jpg?v=1772913409257","slug":"נטריל-שחור-Perfect-מידה-L-100-יח-ללא-אבקה","quantity":10},{"id":803,"name":"שקיות שקילה נילון 35*25 ל - 1 ק\"ג","price":14,"unit":"","imageUrl":"/items/820.jpg?v=1772921644534","slug":"שקיות-שקילה-נילון-35-25-ל-1-ק-ג","quantity":10},{"id":899,"name":"צלופן להפרדה 40*30 5 ק\"ג","price":149,"unit":"","imageUrl":"/items/916.jpg?v=1772922596629","slug":"צלופן-להפרדה-40-30-5-ק-ג","quantity":2},{"id":889,"name":"מגש קלקר סופג שחור - שניצל 500 יח'","price":200,"unit":"","imageUrl":"/items/906.jpg?v=1772922393670","slug":"מגש-קלקר-סופג-שחור-שניצל-500-יח","quantity":2},{"id":648,"name":"נייר תעשייתי Blinx 28 ס\"מ","price":69,"unit":"","imageUrl":"/items/664.jpg?v=1780512740930","slug":"נייר-תעשייתי-Blinx-28-ס-מ","quantity":3},{"id":846,"name":"נוזל כלים 18% - 4 ליטר BLINX","price":22,"unit":"","imageUrl":"/items/863.jpg","slug":"נוזל-כלים-18-4-ליטר-BLINX","quantity":3},{"id":728,"name":"שקיות גופיה לבן נקי - 15 ק\"ג 30*60 (גדול)","price":210,"unit":"","imageUrl":"/items/744.jpg?v=1772921021252","slug":"שקיות-גופיה-לבן-נקי-15-ק-ג-30-60-גדול","quantity":1},{"id":710,"name":"מגש קלקר רגיל שחור - כרעיים 600 יח'","price":236,"unit":"","imageUrl":"/items/726.jpg?v=1772920860432","slug":"מגש-קלקר-רגיל-שחור-כרעיים-600-יח","quantity":1}];
       document.getElementById('ofrOrder').addEventListener('click', function () {
         var cart = [];
         try { cart = JSON.parse(localStorage.getItem('ym_cart') || '[]'); } catch (e) {}

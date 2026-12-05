@@ -1,7 +1,7 @@
 /* site-header.css - Generated from index.html inline <style>.
    Source of truth: index.html
    Propagated by: build_header_css.py
-   Generated: 2026-08-15T20:32:58.513658
+   Generated: 2026-12-06T01:50:40.260316
    DO NOT EDIT DIRECTLY. Edit the inline <style> in index.html, then run build_header_css.py
 */
 /* =====================================================
@@ -270,6 +270,20 @@
       font-size: 0.75rem; flex-shrink: 0; transition: all 0.2s;
     }
     .mega-menu__cat:hover i { background: var(--action); color: white; }
+    /* stores menu: store name + what is in it (06/12/2026); old cached CSS shows both on one line */
+    .mega-menu--stores { min-width: 680px; right: 0; transform: translateY(8px); }
+    .nav__item:hover .mega-menu--stores { transform: translateY(0); }
+    /* the header has its own backdrop-filter, so the menu's blur never applied and page text showed through it */
+    .mega-menu { background: #fff; }
+    .mega-menu__all {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin: 0 0 8px; padding: 10px 14px; border-radius: var(--r-md); min-height: 44px;
+      background: var(--action-bg); color: var(--action); font-size: var(--fs-sm); font-weight: 700;
+    }
+    .mega-menu__all i { font-size: 0.7em; }
+    .mega-menu__txt { display: flex; flex-direction: column; line-height: 1.25; }
+    .mega-menu__what { font-size: 0.8em; font-weight: 400; color: var(--text-secondary); }
+    .mega-menu__cat:hover .mega-menu__what { color: inherit; }
 
     .header__actions { display: flex; align-items: center; gap: 8px; }
     .header__btn {
