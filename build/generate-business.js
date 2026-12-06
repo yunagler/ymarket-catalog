@@ -289,12 +289,11 @@ ${FLOW_CSS}
     .biz-guide{margin:28px 0 0;padding:14px 16px;border:1px dashed #C9D6E4;border-radius:16px;line-height:1.7}
     .biz-guide a{color:#1B6FD1;text-decoration:underline}
     .biz-guide i{color:#1B6FD1;margin-left:6px}
-    .biz-intro{margin:10px 0 0;max-width:68ch;color:#44506A;line-height:1.8}
     .biz-copy{margin-top:34px;max-width:76ch}
     .biz-copy h2{margin:0 0 10px}
     .biz-copy p,.biz-copy li{color:#44506A;line-height:1.8}
     .biz-copy ul{margin:8px 0 0;padding-inline-start:20px}
-    .biz-copy a,.biz-intro a{color:#1B6FD1;font-weight:600}
+    .biz-copy a{color:#1B6FD1;font-weight:600}
     .biz-faq details{margin-bottom:8px;background:#fff;border:1px solid #E3E7EE;border-radius:12px}
     .biz-faq summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:10px 14px;cursor:pointer;font-weight:700;list-style:none}
     .biz-faq summary::-webkit-details-marker{display:none}
@@ -684,7 +683,7 @@ function buildHub(rows) {
   // plain text, with [label](/path) for an internal link; anything else is escaped
   const para = t => esc(t).replace(/\[([^\]]+)\]\((\/[^)\s]*)\)/g, (m, label, href) => `<a href="${href}">${label}</a>`)
   const intro = (hub.intro || []).map(t => `
-      <p class="biz-intro">${para(t)}</p>`).join('')
+      <p>${para(t)}</p>`).join('')
   const sections = (hub.sections || []).filter(x => x && x.h2).map((x, i) => `
     <section class="biz-copy" aria-labelledby="bizCopy${i}">
       <h2 id="bizCopy${i}">${esc(x.h2)}</h2>${(x.paragraphs || []).map(t => `
@@ -704,14 +703,16 @@ function buildHub(rows) {
   const main = `    ${crumbs(trail)}
     <header class="biz-head">
       <h1>${esc(hub.h1)}</h1>
-      <p class="biz-lead">${esc(hub.lead)}</p>${intro}${FACTS}
+      <p class="biz-lead">${esc(hub.lead)}</p>${FACTS}
     </header>
     <section aria-label="סוגי עסקים">
       <ul class="biz-links">${entries.map(e => `
         <li><a class="biz-seg" href="${esc(e.href)}"><i class="fas ${esc(e.icon || 'fa-store')}" aria-hidden="true"></i><span class="biz-seg__txt"><b>${esc(e.name)}</b><small>${esc(e.blurb || '')}</small>${e.meta ? `<em>${esc(e.meta)}</em>` : ''}</span><i class="fas fa-chevron-left biz-seg__go" aria-hidden="true"></i></a></li>`).join('')}
       </ul>
     </section>
-${sections}${faqHtml}
+${intro ? `
+    <div class="biz-copy">${intro}
+    </div>` : ''}${sections}${faqHtml}
 `
   return page({ title: hub.title, description: hub.description, canonicalPath, ogImage: rows[0] && rows[0].ogImage, ldGraph, main, withCart: false })
 }
