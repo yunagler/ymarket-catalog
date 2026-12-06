@@ -4,15 +4,7 @@
     "title": "מתכלים לעסקים לפי סוג העסק",
     "h1": "קונים לפי סוג העסק",
     "description": "דפי קנייה לפי סוג העסק: קצביות, מסעדות ובתי קפה, חברות ניקיון, מרפאות, משרדים, סופרים, מרכזי ספורט, גנים ובתי כנסת. מחירים לפני מע״מ, משלוח 24–72 שעות בגוש דן ובמרכז.",
-    "lead": "בחרו את סוג העסק ותגיעו לדף עם המוצרים שמתאימים לו, מחירים לפני מע״מ והוספה לסל באותו מקום.",
-    "extra": [
-      {
-        "name": "בתי כנסת",
-        "href": "/synagogue-supplies/",
-        "icon": "fa-star-of-david",
-        "blurb": "נייר טואלט, מגבות צץ רץ, כוסות וצלחות לקידוש, מפות ושקיות אשפה."
-      }
-    ]
+    "lead": "בחרו את סוג העסק ותגיעו לדף עם המוצרים שמתאימים לו, מחירים לפני מע״מ והוספה לסל באותו מקום."
   },
   "sharedFaq": [
     {
@@ -35,10 +27,30 @@
       "lead": "ניילון נצמד למכונה, מגשי קלקר, צלופן להפרדה, שקיות וכפפות ניטריל לדלפק. מוסיפים לסל ומזמינים הכול בהזמנה אחת, מהמחסן שלנו בגת רימון.",
       "blurb": "ניילון נצמד, מגשי קלקר, צלופן, שקיות שקילה וכפפות לדלפק.",
       "offer": "butcher-kit",
-      "items": [708, 19, 21, 803, 899, 728, 648, 706, 895, 710, 889],
-      "stores": ["food-packaging-delivery-solutions", "safety-ppe-equipment-for-business", "warehouse-packaging-supplies-wholesale", "bulk-paper-towel-office-supplies"],
+      "items": [
+        708,
+        19,
+        21,
+        803,
+        899,
+        728,
+        648,
+        706,
+        895,
+        710,
+        889
+      ],
+      "stores": [
+        "food-packaging-delivery-solutions",
+        "safety-ppe-equipment-for-business",
+        "warehouse-packaging-supplies-wholesale",
+        "bulk-paper-towel-office-supplies"
+      ],
       "guides": [
-        { "href": "/blog/supplies-for-butcher-shops", "text": "ציוד לאטליז – כפפות, מגשים, ואקום ונייר פרגמנט" }
+        {
+          "href": "/blog/supplies-for-butcher-shops",
+          "text": "ציוד לאטליז – כפפות, מגשים, ואקום ונייר פרגמנט"
+        }
       ],
       "faq": [
         {
@@ -57,11 +69,35 @@
       "lead": "כפפות, נייר תעשייתי, גביעים ומכסים, קשים, מטליות ונייר קופה למטבח ולשירות. בוחרים כמויות, מוסיפים לסל ומזמינים הכול בהזמנה אחת.",
       "blurb": "כפפות, נייר תעשייתי, גביעים ומכסים, קשים ומטליות למטבח.",
       "offer": "restaurant-kit",
-      "items": [648, 18, 82, 786, 304, 728, 619, 621, 176, 140, 261, 148],
-      "stores": ["food-packaging-delivery-solutions", "bulk-paper-towel-office-supplies", "professional-cleaning-cloths-microfiber", "safety-ppe-equipment-for-business"],
+      "items": [
+        648,
+        18,
+        82,
+        786,
+        304,
+        728,
+        619,
+        621,
+        176,
+        140,
+        261,
+        148
+      ],
+      "stores": [
+        "food-packaging-delivery-solutions",
+        "bulk-paper-towel-office-supplies",
+        "professional-cleaning-cloths-microfiber",
+        "safety-ppe-equipment-for-business"
+      ],
       "guides": [
-        { "href": "/blog/supplies-for-restaurants", "text": "אספקה למסעדות – המדריך המלא" },
-        { "href": "/blog/cleaning-products-for-restaurants", "text": "חומרי ניקיון למסעדות" }
+        {
+          "href": "/blog/supplies-for-restaurants",
+          "text": "אספקה למסעדות – המדריך המלא"
+        },
+        {
+          "href": "/blog/cleaning-products-for-restaurants",
+          "text": "חומרי ניקיון למסעדות"
+        }
       ],
       "faq": [
         {
@@ -80,10 +116,31 @@
       "lead": "מגבים, מטאטאים, מקלות, דליים, מטליות מיקרופייבר, כפפות ונייר לאתרי הניקיון. מוסיפים לסל ומזמינים הכול בהזמנה אחת.",
       "blurb": "מגבים, מטאטאים, דליים, מטליות מיקרופייבר, כפפות ונייר.",
       "offer": "cleaning-kit",
-      "items": [250, 233, 18, 189, 188, 187, 628, 62, 174, 139, 141, 324],
-      "stores": ["institutional-cleaning-tools-equipment", "professional-cleaning-cloths-microfiber", "safety-ppe-equipment-for-business", "bulk-paper-towel-office-supplies"],
+      "items": [
+        250,
+        233,
+        18,
+        189,
+        188,
+        187,
+        628,
+        62,
+        174,
+        139,
+        141,
+        324
+      ],
+      "stores": [
+        "institutional-cleaning-tools-equipment",
+        "professional-cleaning-cloths-microfiber",
+        "safety-ppe-equipment-for-business",
+        "bulk-paper-towel-office-supplies"
+      ],
       "guides": [
-        { "href": "/blog/cleaning-products-for-cleaning-companies", "text": "חומרי ניקיון לחברות ניקיון" }
+        {
+          "href": "/blog/cleaning-products-for-cleaning-companies",
+          "text": "חומרי ניקיון לחברות ניקיון"
+        }
       ],
       "faq": [
         {
@@ -98,20 +155,56 @@
       "icon": "fa-stethoscope",
       "title": "מתכלים למרפאות וקליניקות",
       "h1": "מתכלים למרפאות וקליניקות",
-      "description": "כפפות ניטריל ללא אבקה במידות S, M ו-L, כוסות חד פעמיות, מגבות נייר וממחטות טישו למרפאה ולקליניקה. מחירים לפני מע״מ, משלוח 24–72 שעות בגוש דן ובמרכז.",
-      "lead": "כפפות ניטריל ללא אבקה במידות שונות, כוסות חד פעמיות, מגבות נייר וממחטות טישו לחדרי הטיפול ולחדר ההמתנה. מוסיפים לסל ומזמינים הכול בהזמנה אחת.",
-      "blurb": "כפפות ניטריל במידות שונות, כוסות, מגבות נייר וטישו.",
+      "description": "כפפות ניטריל, לטקס וויניל במידות שונות, מסכות כירורגיות, מגבות נייר וטישו, מגבונים, כוסות חד פעמיות, אקונומיקה ושקיות אשפה למרפאה ולקליניקה. מחירים לפני מע״מ, משלוח 24–72 שעות בגוש דן ובמרכז.",
+      "lead": "כפפות ניטריל, לטקס וויניל במידות שונות, מסכות כירורגיות, מגבות נייר, טישו ומגבונים לחדרי הטיפול, וכוסות לחדר ההמתנה. מוסיפים לסל ומזמינים הכול בהזמנה אחת.",
+      "blurb": "כפפות במידות שונות, מסכות, מגבות נייר, מגבונים וכוסות.",
       "offer": null,
-      "items": [18, 20, 19, 63, 560, 67, 781, 302],
-      "stores": ["safety-ppe-equipment-for-business", "food-packaging-delivery-solutions", "bulk-paper-towel-office-supplies"],
+      "items": [
+        18,
+        20,
+        19,
+        62,
+        38,
+        98,
+        4,
+        2,
+        781,
+        324,
+        242,
+        543,
+        82,
+        216,
+        67,
+        79,
+        560,
+        839,
+        438,
+        143,
+        410,
+        648,
+        86,
+        249
+      ],
+      "stores": [
+        "safety-ppe-equipment-for-business",
+        "bulk-paper-towel-office-supplies",
+        "industrial-cleaning-supplies-wholesale",
+        "food-packaging-delivery-solutions"
+      ],
       "guides": [
-        { "href": "/blog/nitrile-gloves-for-clinics", "text": "כפפות ניטריל למרפאות" }
+        {
+          "href": "/blog/nitrile-gloves-for-clinics",
+          "text": "כפפות ניטריל למרפאות"
+        }
       ],
       "faq": [
         {
           "q": "כפפות ניטריל או ויניל: מה מתאים?",
           "a": "ניטריל עמידות יותר לחומרים ולקריעה. ויניל מתאימות למשימות קלות וקצרות. לשימוש ברפואה בדקו את ייעוד המוצר לפי הוראות היצרן, ונשמח לשלוח מפרט."
         }
+      ],
+      "preferSub": [
+        "מגבונים רטובים"
       ]
     },
     {
@@ -124,10 +217,27 @@
       "lead": "נייר טואלט, מגבות ידיים, כוסות לקפה ולמים, מגבונים וממחטות טישו לשירותים ולפינת הקפה. מוסיפים לסל ומזמינים הכול בהזמנה אחת.",
       "blurb": "נייר טואלט, מגבות ידיים, כוסות לפינת הקפה ומגבונים.",
       "offer": null,
-      "items": [781, 590, 657, 82, 79, 242, 560, 302],
-      "stores": ["bulk-paper-towel-office-supplies", "food-packaging-delivery-solutions", "office-coffee-breakroom-supplies", "office-supplies-wholesale-business"],
+      "items": [
+        781,
+        590,
+        657,
+        82,
+        79,
+        242,
+        560,
+        302
+      ],
+      "stores": [
+        "bulk-paper-towel-office-supplies",
+        "food-packaging-delivery-solutions",
+        "office-coffee-breakroom-supplies",
+        "office-supplies-wholesale-business"
+      ],
       "guides": [
-        { "href": "/blog/supplies-for-offices", "text": "מוצרי צריכה למשרדים" }
+        {
+          "href": "/blog/supplies-for-offices",
+          "text": "מוצרי צריכה למשרדים"
+        }
       ],
       "faq": [
         {
@@ -146,10 +256,31 @@
       "lead": "נייר קופה, כוסות חד פעמיות, נייר טואלט ונייר סופג, שקיות אשפה, כפפות וכלי ניקיון לחנות. מוסיפים לסל ומזמינים הכול בהזמנה אחת.",
       "blurb": "נייר קופה, כוסות, נייר טואלט, שקיות אשפה וכלי ניקיון.",
       "offer": null,
-      "items": [79, 67, 304, 226, 242, 91, 648, 108, 19, 135, 250, 253],
-      "stores": ["bulk-paper-towel-office-supplies", "food-packaging-delivery-solutions", "institutional-cleaning-tools-equipment", "office-supplies-wholesale-business"],
+      "items": [
+        79,
+        67,
+        304,
+        226,
+        242,
+        91,
+        648,
+        108,
+        19,
+        135,
+        250,
+        253
+      ],
+      "stores": [
+        "bulk-paper-towel-office-supplies",
+        "food-packaging-delivery-solutions",
+        "institutional-cleaning-tools-equipment",
+        "office-supplies-wholesale-business"
+      ],
       "guides": [
-        { "href": "/blog/supplies-for-supermarkets", "text": "מוצרי צריכה שוטפת לסופרמרקטים ומינימרקטים" }
+        {
+          "href": "/blog/supplies-for-supermarkets",
+          "text": "מוצרי צריכה שוטפת לסופרמרקטים ומינימרקטים"
+        }
       ],
       "faq": [
         {
@@ -168,10 +299,31 @@
       "lead": "שטיח גומי לאזורים רטובים, אקונומיקה ונוזל חלונות, מטליות, מגבים ומטאטאים, כפפות וכוסות חד פעמיות. מוסיפים לסל ומזמינים הכול בהזמנה אחת.",
       "blurb": "שטיח גומי לאזורים רטובים, אקונומיקה, מטליות, מגבים וכוסות.",
       "offer": null,
-      "items": [753, 139, 212, 141, 82, 855, 67, 250, 63, 839, 189, 187],
-      "stores": ["industrial-cleaning-supplies-wholesale", "institutional-cleaning-tools-equipment", "professional-cleaning-cloths-microfiber", "maintenance-technical-equipment-wholesale"],
+      "items": [
+        753,
+        139,
+        212,
+        141,
+        82,
+        855,
+        67,
+        250,
+        63,
+        839,
+        189,
+        187
+      ],
+      "stores": [
+        "industrial-cleaning-supplies-wholesale",
+        "institutional-cleaning-tools-equipment",
+        "professional-cleaning-cloths-microfiber",
+        "maintenance-technical-equipment-wholesale"
+      ],
       "guides": [
-        { "href": "/blog/supplies-for-sports-centers", "text": "מוצרי ניקיון וצריכה למרכזי ספורט ובריכות שחייה" }
+        {
+          "href": "/blog/supplies-for-sports-centers",
+          "text": "מוצרי ניקיון וצריכה למרכזי ספורט ובריכות שחייה"
+        }
       ],
       "faq": [
         {
@@ -190,9 +342,78 @@
       "lead": "נייר טואלט ומגבות ידיים, מגבונים לחים, סבון ידיים, כפפות, שקיות אשפה, חומרי ניקוי, כוסות וצלחות חד פעמיות. מוסיפים לסל ומזמינים הכול בהזמנה אחת.",
       "blurb": "נייר, מגבונים, סבון ידיים, כפפות, שקיות, ניקיון וחד פעמי.",
       "offer": null,
-      "items": [242, 781, 779, 86, 62, 143, 839, 863, 67, 551],
-      "stores": ["bulk-paper-towel-office-supplies", "personal-hygiene-products-wholesale", "industrial-cleaning-supplies-wholesale", "disposable-catering-food-service"],
+      "items": [
+        242,
+        781,
+        779,
+        86,
+        62,
+        143,
+        839,
+        863,
+        67,
+        551
+      ],
+      "stores": [
+        "bulk-paper-towel-office-supplies",
+        "personal-hygiene-products-wholesale",
+        "industrial-cleaning-supplies-wholesale",
+        "disposable-catering-food-service"
+      ],
       "guides": [],
+      "faq": [
+        {
+          "q": "איזה גודל שקיות אשפה צריך?",
+          "a": "זה תלוי במידות הפח. שלחו לנו את מידות הפח או תמונה של השקית שאתם משתמשים בה היום, ונתאים לכם שקית בגודל ובעובי הנכונים."
+        }
+      ]
+    },
+    {
+      "slug": "synagogues",
+      "name": "בתי כנסת",
+      "icon": "fa-star-of-david",
+      "title": "מתכלים לבית הכנסת",
+      "h1": "מתכלים לבית הכנסת",
+      "description": "כוסות, צלחות וסכו״ם לקידוש, נייר טואלט ומגבות נייר, אקונומיקה, מטליות ושקיות אשפה לבית הכנסת. מחירים לפני מע״מ, משלוח 24–72 שעות בגוש דן ובמרכז.",
+      "lead": "כוסות, צלחות וסכו״ם לקידוש, נייר לשירותים, וחומרים וכלים לניקיון, וגם קפה וסוכר לפינת הקפה. מוסיפים לסל ומזמינים הכול בהזמנה אחת.",
+      "blurb": "כוסות וצלחות לקידוש, נייר טואלט, מגבות צץ רץ, אקונומיקה ושקיות אשפה.",
+      "offer": null,
+      "items": [
+        67,
+        79,
+        590,
+        262,
+        218,
+        256,
+        551,
+        922,
+        176,
+        723,
+        657,
+        175,
+        371,
+        839,
+        139,
+        141,
+        173,
+        143,
+        250,
+        189,
+        212,
+        210
+      ],
+      "stores": [
+        "disposable-catering-food-service",
+        "food-packaging-delivery-solutions",
+        "bulk-paper-towel-office-supplies",
+        "industrial-cleaning-supplies-wholesale"
+      ],
+      "guides": [
+        {
+          "href": "/synagogue-supplies/",
+          "text": "מוצרי ניקיון, נייר וחד פעמי לבתי כנסת"
+        }
+      ],
       "faq": [
         {
           "q": "איזה גודל שקיות אשפה צריך?",

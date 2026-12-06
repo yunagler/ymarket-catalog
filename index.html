@@ -422,6 +422,13 @@
       box-shadow: 0 2px 10px var(--gold-glow);
     }
     .header__register:hover { transform: translateY(-1px); box-shadow: 0 4px 16px var(--gold-glow); color: white; }
+    /* the menu has two dropdowns with longer labels (06/12/2026): between the phone drawer and a wide
+       screen, tighter menu items and stacked sign-in buttons keep the sign-up button on screen */
+    @media (min-width: 769px) and (max-width: 1100px) { .nav .nav__link { padding: 10px 10px; } }
+    @media (min-width: 769px) and (max-width: 900px) {
+      .header .header__login, .header .header__register { flex-direction: column; gap: 1px; min-height: 44px; padding: 5px 9px; line-height: 1; }
+      .header .header__login span, .header .header__register span { font-size: 12px; font-weight: 700; line-height: 1.1; }
+    }
     .mobile-menu-btn {
       display: none; background: none; border: none; font-size: 1.4rem; color: var(--navy-700);
       cursor: pointer; padding: 8px; min-width: 44px; min-height: 44px;
@@ -1706,7 +1713,7 @@
     .lang-switch a.active { background: #C9A227; color: #1B3A5C; opacity: 1; font-weight: bold; }
     .lang-switch a:hover { opacity: 1; }
   </style>
-  <link rel="stylesheet" href="/css/site-header.css?v=202612060150">
+  <link rel="stylesheet" href="/css/site-header.css?v=202612061902">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;700;800&display=swap" rel="stylesheet">
   <script>document.documentElement.classList.add('hv-js')</script>
@@ -1787,7 +1794,7 @@
               <a href="/business/supermarkets/" class="mega-menu__cat"><i class="fas fa-basket-shopping"></i> סופרים ומכולות</a>
               <a href="/business/sports-centers-pools/" class="mega-menu__cat"><i class="fas fa-person-swimming"></i> מרכזי ספורט ובריכות</a>
               <a href="/business/kindergartens/" class="mega-menu__cat"><i class="fas fa-children"></i> גנים ומעונות</a>
-              <a href="/synagogue-supplies/" class="mega-menu__cat"><i class="fas fa-star-of-david"></i> בתי כנסת</a>
+              <a href="/business/synagogues/" class="mega-menu__cat"><i class="fas fa-star-of-david"></i> בתי כנסת</a>
             </div>
           </div>
         </div>
@@ -1984,7 +1991,7 @@
           <a class="v4-card" href="/business/supermarkets/"><span class="v4-ic"><i class="fas fa-store"></i></span><h3>סופרים ומכולות</h3><p>מוצרי צריכה שוטפת, שקיות ואריזות במחירי סיטונאות.</p><span class="v4-card__go">למוצרים של סופרים ומכולות <i class="fas fa-arrow-left" aria-hidden="true"></i></span></a>
           <a class="v4-card" href="/business/sports-centers-pools/"><span class="v4-ic"><i class="fas fa-dumbbell"></i></span><h3>מרכזי ספורט ובריכות</h3><p>ניקיון, טואלטיקה ונייר לחדרי כושר, בריכות ומרכזים.</p><span class="v4-card__go">למוצרים של מרכזי ספורט ובריכות <i class="fas fa-arrow-left" aria-hidden="true"></i></span></a>
           <a class="v4-card" href="/business/kindergartens/"><span class="v4-ic"><i class="fas fa-children"></i></span><h3>גנים ומעונות</h3><p>נייר, מגבונים, סבון ידיים, חד פעמי וחומרי ניקוי.</p><span class="v4-card__go">למוצרים של גנים ומעונות <i class="fas fa-arrow-left" aria-hidden="true"></i></span></a>
-          <a class="v4-card" href="/synagogue-supplies/"><span class="v4-ic"><i class="fas fa-star-of-david"></i></span><h3>בתי כנסת</h3><p>נייר, חד פעמי לקידוש וכיבוד, וניקיון לפני שבת.</p><span class="v4-card__go">למוצרים של בתי כנסת <i class="fas fa-arrow-left" aria-hidden="true"></i></span></a>
+          <a class="v4-card" href="/business/synagogues/"><span class="v4-ic"><i class="fas fa-star-of-david"></i></span><h3>בתי כנסת</h3><p>נייר, חד פעמי לקידוש וכיבוד, וניקיון לפני שבת.</p><span class="v4-card__go">למוצרים של בתי כנסת <i class="fas fa-arrow-left" aria-hidden="true"></i></span></a>
         </div>
       </div>
     </section>

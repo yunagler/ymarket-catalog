@@ -1,7 +1,7 @@
 /* site-header.css - Generated from index.html inline <style>.
    Source of truth: index.html
    Propagated by: build_header_css.py
-   Generated: 2026-12-06T01:50:40.260316
+   Generated: 2026-12-06T19:02:20.768384
    DO NOT EDIT DIRECTLY. Edit the inline <style> in index.html, then run build_header_css.py
 */
 /* =====================================================
@@ -301,6 +301,13 @@
       box-shadow: 0 2px 10px var(--gold-glow);
     }
     .header__register:hover { transform: translateY(-1px); box-shadow: 0 4px 16px var(--gold-glow); color: white; }
+    /* the menu has two dropdowns with longer labels (06/12/2026): between the phone drawer and a wide
+       screen, tighter menu items and stacked sign-in buttons keep the sign-up button on screen */
+    @media (min-width: 769px) and (max-width: 1100px) { .nav .nav__link { padding: 10px 10px; } }
+    @media (min-width: 769px) and (max-width: 900px) {
+      .header .header__login, .header .header__register { flex-direction: column; gap: 1px; min-height: 44px; padding: 5px 9px; line-height: 1; }
+      .header .header__login span, .header .header__register span { font-size: 12px; font-weight: 700; line-height: 1.1; }
+    }
     .mobile-menu-btn {
       display: none; background: none; border: none; font-size: 1.4rem; color: var(--navy-700);
       cursor: pointer; padding: 8px; min-width: 44px; min-height: 44px;

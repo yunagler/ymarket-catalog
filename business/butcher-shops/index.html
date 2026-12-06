@@ -25,7 +25,7 @@
   <link rel="stylesheet" href="/css/layout.css">
   <link rel="stylesheet" href="/css/responsive.css">
   <link rel="stylesheet" href="/css/new-header.css?v=202604112025">
-  <link rel="stylesheet" href="/css/site-header.css?v=202612060150">
+  <link rel="stylesheet" href="/css/site-header.css?v=202612061902">
   <style>
     .biz{max-width:1200px;margin:0 auto;padding:12px 16px 48px;color:#14233A}
     .biz :focus-visible{outline:3px solid #1B6FD1;outline-offset:2px}
@@ -76,12 +76,27 @@
     .biz-btn--gold{background:#FFB020;color:#071A31}
     .biz-btn--ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55)}
     .biz-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;list-style:none;margin:0;padding:0}
+    .biz-flow{display:grid;grid-auto-flow:row dense;gap:14px;list-style:none;margin:0;padding:0}
+    @media (max-width:560px){.biz-flow{gap:10px}}
     @media (max-width:560px){.biz-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
     .biz-card{display:flex;flex-direction:column;gap:8px;min-width:0;padding:10px;background:#fff;border:1px solid rgba(12,35,64,.08);border-radius:20px;box-shadow:-1px 2px 4px rgba(7,26,49,.05),-2px 6px 14px -8px rgba(7,26,49,.12)}
     .biz-card__img{display:grid;place-items:center;aspect-ratio:1;border-radius:14px;background:#F3F6FA;overflow:hidden}
     .biz-card__img picture{display:contents}
     .biz-card__img img{width:auto;height:auto;max-width:84%;max-height:84%;object-fit:contain;border-radius:8px}
     .biz-card__name{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.7em;color:#14233A;text-decoration:none;font-weight:600;font-size:.92rem;line-height:1.35}
+    @media (max-width:560px){.biz-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.biz-sub--2{grid-column:span 2}.biz-sub--2>.biz-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.biz-sub--3{grid-column:span 2}.biz-sub--3>.biz-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.biz-sub--4{grid-column:span 2}.biz-sub--4>.biz-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.biz-sub--5{grid-column:span 2}.biz-sub--5>.biz-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.biz-sub--6{grid-column:span 2}.biz-sub--6>.biz-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.biz-sub--7{grid-column:span 2}.biz-sub--7>.biz-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.biz-sub--8{grid-column:span 2}.biz-sub--8>.biz-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.biz-sub--9{grid-column:span 2}.biz-sub--9>.biz-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.biz-sub--10{grid-column:span 2}.biz-sub--10>.biz-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.biz-sub--11{grid-column:span 2}.biz-sub--11>.biz-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.biz-sub--12{grid-column:span 2}.biz-sub--12>.biz-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media (min-width:561px) and (max-width:760px){.biz-flow{grid-template-columns:repeat(3,minmax(0,1fr))}.biz-flow>.biz-card{order:1}.biz-sub--2{grid-column:span 2}.biz-sub--2>.biz-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.biz-sub--3{grid-column:span 3}.biz-sub--3>.biz-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.biz-sub--4{grid-column:span 3}.biz-sub--4>.biz-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.biz-sub--5{grid-column:span 3}.biz-sub--5>.biz-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.biz-sub--6{grid-column:span 3}.biz-sub--6>.biz-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.biz-sub--7{grid-column:span 3}.biz-sub--7>.biz-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.biz-sub--8{grid-column:span 3}.biz-sub--8>.biz-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.biz-sub--9{grid-column:span 3}.biz-sub--9>.biz-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.biz-sub--10{grid-column:span 3}.biz-sub--10>.biz-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.biz-sub--11{grid-column:span 3}.biz-sub--11>.biz-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.biz-sub--12{grid-column:span 3}.biz-sub--12>.biz-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media (min-width:761px) and (max-width:1000px){.biz-flow{grid-template-columns:repeat(4,minmax(0,1fr))}.biz-flow>.biz-card{order:1}.biz-sub--2{grid-column:span 2}.biz-sub--2>.biz-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.biz-sub--3{grid-column:span 3}.biz-sub--3>.biz-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.biz-sub--4{grid-column:span 4}.biz-sub--4>.biz-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.biz-sub--5{grid-column:span 4}.biz-sub--5>.biz-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.biz-sub--6{grid-column:span 4}.biz-sub--6>.biz-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.biz-sub--7{grid-column:span 4}.biz-sub--7>.biz-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.biz-sub--8{grid-column:span 4}.biz-sub--8>.biz-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.biz-sub--9{grid-column:span 4}.biz-sub--9>.biz-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.biz-sub--10{grid-column:span 4}.biz-sub--10>.biz-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.biz-sub--11{grid-column:span 4}.biz-sub--11>.biz-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.biz-sub--12{grid-column:span 4}.biz-sub--12>.biz-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+    @media (min-width:1001px){.biz-flow{grid-template-columns:repeat(5,minmax(0,1fr))}.biz-flow>.biz-card{order:1}.biz-sub--2{grid-column:span 2}.biz-sub--2>.biz-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.biz-sub--3{grid-column:span 3}.biz-sub--3>.biz-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.biz-sub--4{grid-column:span 4}.biz-sub--4>.biz-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.biz-sub--5{grid-column:span 5}.biz-sub--5>.biz-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.biz-sub--6{grid-column:span 5}.biz-sub--6>.biz-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.biz-sub--7{grid-column:span 5}.biz-sub--7>.biz-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.biz-sub--8{grid-column:span 5}.biz-sub--8>.biz-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.biz-sub--9{grid-column:span 5}.biz-sub--9>.biz-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.biz-sub--10{grid-column:span 5}.biz-sub--10>.biz-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.biz-sub--11{grid-column:span 5}.biz-sub--11>.biz-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.biz-sub--12{grid-column:span 5}.biz-sub--12>.biz-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+    .biz-sub{display:flex;flex-direction:column;min-width:0;border:2px solid #4FA3E3;border-radius:24px;background:#EEF6FD;overflow:hidden}
+    .biz-sub__head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 16px 8px 8px;background:#4FA3E3;color:#071A31}
+    .biz-sub__head h3{margin:0;font-size:1.08rem;font-weight:800;color:#071A31}
+    .biz-sub__all{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;background:#fff;color:#0C2340;font-weight:800;font-size:.9rem;text-decoration:none;white-space:nowrap}
+    .biz-sub__all i{font-size:.7em}
+    .biz-sub>.biz-grid{flex:1;padding:12px;align-items:start}
+    @media (max-width:560px){.biz-sub>.biz-grid{padding:10px 8px}}
+    .biz-card__sub{display:flex;align-items:center;gap:5px;min-height:44px;margin:-6px 0 -10px;color:#1B6FD1;font-weight:700;font-size:.8rem;text-decoration:none;line-height:1.2}
+    .biz-card__sub i{font-size:.65em}
     .biz-card__price{margin-top:auto;font-weight:800;font-size:1.1rem;color:#0C2340}
     .biz-card__price small{font-weight:500;font-size:.72rem;color:#5E6E82}
     .biz-card__price s{color:#9AA6B5;font-weight:500;font-size:.85rem}
@@ -192,7 +207,7 @@
               <a href="/business/supermarkets/" class="mega-menu__cat"><i class="fas fa-basket-shopping"></i> סופרים ומכולות</a>
               <a href="/business/sports-centers-pools/" class="mega-menu__cat"><i class="fas fa-person-swimming"></i> מרכזי ספורט ובריכות</a>
               <a href="/business/kindergartens/" class="mega-menu__cat"><i class="fas fa-children"></i> גנים ומעונות</a>
-              <a href="/synagogue-supplies/" class="mega-menu__cat"><i class="fas fa-star-of-david"></i> בתי כנסת</a>
+              <a href="/business/synagogues/" class="mega-menu__cat"><i class="fas fa-star-of-david"></i> בתי כנסת</a>
             </div>
           </div>
         </div>
@@ -252,74 +267,92 @@
 
     <section aria-labelledby="bizItems">
       <h2 id="bizItems">בוחרים ומוסיפים לסל</h2>
-      <ul class="biz-grid">
-          <li class="biz-card">
-            <a class="biz-card__img" href="/products/cling-6/" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="/items/724-thumb.webp?v=1772920828702 258w, /items/724.webp?v=1772920828702 512w" sizes="(max-width: 560px) 45vw, 200px"><img src="/items/724.jpg?v=1772920828702" alt="נילון נצמד מכונה - 6 ק&quot;ג" width="200" height="200" loading="eager" decoding="async" onerror="this.onerror=null;var s=this.parentNode.querySelector('source');if(s){s.remove();this.src=this.getAttribute('src')}"></picture></a>
-            <a class="biz-card__name" href="/products/cling-6/">נילון נצמד מכונה - 6 ק&quot;ג</a>
-            <div class="biz-card__price">₪75 <small>לפני מע״מ</small></div>
-            <div class="biz-ctl" data-p="{&quot;id&quot;:708,&quot;name&quot;:&quot;נילון נצמד מכונה - 6 ק\&quot;ג&quot;,&quot;price&quot;:75,&quot;unit&quot;:&quot;&quot;,&quot;imageUrl&quot;:&quot;/items/724.jpg?v=1772920828702&quot;,&quot;slug&quot;:&quot;cling-6&quot;}">
-              <button type="button" class="biz-add" aria-label="הוספה לסל: נילון נצמד מכונה - 6 ק&quot;ג">הוספה לסל</button>
-              <div class="biz-qty" hidden>
-                <button type="button" class="biz-q" data-d="-1" aria-label="אחד פחות: נילון נצמד מכונה - 6 ק&quot;ג">−</button>
-                <span class="biz-qty__n" aria-live="polite">0</span>
-                <button type="button" class="biz-q" data-d="1" aria-label="עוד אחד: נילון נצמד מכונה - 6 ק&quot;ג">+</button>
-              </div>
-            </div>
-          </li>
-          <li class="biz-card">
-            <a class="biz-card__img" href="/products/nitrile-black-perfect/#size=L" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="/items/35-thumb.webp?v=1772913409257 258w, /items/35.webp?v=1772913409257 512w" sizes="(max-width: 560px) 45vw, 200px"><img src="/items/35.jpg?v=1772913409257" alt="נטריל שחור (Perfect) - מידה L - (100 יח) - ללא אבקה" width="200" height="200" loading="eager" decoding="async" onerror="this.onerror=null;var s=this.parentNode.querySelector('source');if(s){s.remove();this.src=this.getAttribute('src')}"></picture></a>
-            <a class="biz-card__name" href="/products/nitrile-black-perfect/#size=L">נטריל שחור (Perfect) - מידה L - (100 יח) - ללא אבקה</a>
-            <div class="biz-card__price">₪18 <small>לפני מע״מ</small></div>
-            <div class="biz-ctl" data-p="{&quot;id&quot;:19,&quot;name&quot;:&quot;נטריל שחור (Perfect) - מידה L - (100 יח) - ללא אבקה&quot;,&quot;price&quot;:18,&quot;unit&quot;:&quot;&quot;,&quot;imageUrl&quot;:&quot;/items/35.jpg?v=1772913409257&quot;,&quot;slug&quot;:&quot;nitrile-black-perfect&quot;}">
-              <button type="button" class="biz-add" aria-label="הוספה לסל: נטריל שחור (Perfect) - מידה L - (100 יח) - ללא אבקה">הוספה לסל</button>
-              <div class="biz-qty" hidden>
-                <button type="button" class="biz-q" data-d="-1" aria-label="אחד פחות: נטריל שחור (Perfect) - מידה L - (100 יח) - ללא אבקה">−</button>
-                <span class="biz-qty__n" aria-live="polite">0</span>
-                <button type="button" class="biz-q" data-d="1" aria-label="עוד אחד: נטריל שחור (Perfect) - מידה L - (100 יח) - ללא אבקה">+</button>
-              </div>
-            </div>
-          </li>
-          <li class="biz-card">
-            <a class="biz-card__img" href="/products/nitrile-black-perfect/#size=XL" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="/items/37-thumb.webp?v=1772913487228 258w, /items/37.webp?v=1772913487228 512w" sizes="(max-width: 560px) 45vw, 200px"><img src="/items/37.jpg?v=1772913487228" alt="נטריל שחור (Perfect) - מידה XL - (100 יח) - ללא אבקה" width="200" height="200" loading="eager" decoding="async" onerror="this.onerror=null;var s=this.parentNode.querySelector('source');if(s){s.remove();this.src=this.getAttribute('src')}"></picture></a>
-            <a class="biz-card__name" href="/products/nitrile-black-perfect/#size=XL">נטריל שחור (Perfect) - מידה XL - (100 יח) - ללא אבקה</a>
-            <div class="biz-card__price">₪18 <small>לפני מע״מ</small></div>
-            <div class="biz-ctl" data-p="{&quot;id&quot;:21,&quot;name&quot;:&quot;נטריל שחור (Perfect) - מידה XL - (100 יח) - ללא אבקה&quot;,&quot;price&quot;:18,&quot;unit&quot;:&quot;&quot;,&quot;imageUrl&quot;:&quot;/items/37.jpg?v=1772913487228&quot;,&quot;slug&quot;:&quot;nitrile-black-perfect&quot;}">
-              <button type="button" class="biz-add" aria-label="הוספה לסל: נטריל שחור (Perfect) - מידה XL - (100 יח) - ללא אבקה">הוספה לסל</button>
-              <div class="biz-qty" hidden>
-                <button type="button" class="biz-q" data-d="-1" aria-label="אחד פחות: נטריל שחור (Perfect) - מידה XL - (100 יח) - ללא אבקה">−</button>
-                <span class="biz-qty__n" aria-live="polite">0</span>
-                <button type="button" class="biz-q" data-d="1" aria-label="עוד אחד: נטריל שחור (Perfect) - מידה XL - (100 יח) - ללא אבקה">+</button>
-              </div>
-            </div>
-          </li>
-          <li class="biz-card">
-            <a class="biz-card__img" href="/products/weighing-bags-1kg/#size=35*25" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="/items/820-thumb.webp?v=1772921644534 258w, /items/820.webp?v=1772921644534 512w" sizes="(max-width: 560px) 45vw, 200px"><img src="/items/820.jpg?v=1772921644534" alt="שקיות שקילה נילון 35*25 ל - 1 ק&quot;ג" width="200" height="200" loading="eager" decoding="async" onerror="this.onerror=null;var s=this.parentNode.querySelector('source');if(s){s.remove();this.src=this.getAttribute('src')}"></picture></a>
-            <a class="biz-card__name" href="/products/weighing-bags-1kg/#size=35*25">שקיות שקילה נילון 35*25 ל - 1 ק&quot;ג</a>
-            <div class="biz-card__price">₪14 <small>לפני מע״מ</small></div>
-            <div class="biz-ctl" data-p="{&quot;id&quot;:803,&quot;name&quot;:&quot;שקיות שקילה נילון 35*25 ל - 1 ק\&quot;ג&quot;,&quot;price&quot;:14,&quot;unit&quot;:&quot;&quot;,&quot;imageUrl&quot;:&quot;/items/820.jpg?v=1772921644534&quot;,&quot;slug&quot;:&quot;weighing-bags-1kg&quot;}">
-              <button type="button" class="biz-add" aria-label="הוספה לסל: שקיות שקילה נילון 35*25 ל - 1 ק&quot;ג">הוספה לסל</button>
-              <div class="biz-qty" hidden>
-                <button type="button" class="biz-q" data-d="-1" aria-label="אחד פחות: שקיות שקילה נילון 35*25 ל - 1 ק&quot;ג">−</button>
-                <span class="biz-qty__n" aria-live="polite">0</span>
-                <button type="button" class="biz-q" data-d="1" aria-label="עוד אחד: שקיות שקילה נילון 35*25 ל - 1 ק&quot;ג">+</button>
-              </div>
-            </div>
-          </li>
-          <li class="biz-card">
-            <a class="biz-card__img" href="/products/40-30-5/" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="/items/916-thumb.webp?v=1772922596629 258w, /items/916.webp?v=1772922596629 512w" sizes="(max-width: 560px) 45vw, 200px"><img src="/items/916.jpg?v=1772922596629" alt="צלופן להפרדה 40*30 5 ק&quot;ג" width="200" height="200" loading="lazy" decoding="async" onerror="this.onerror=null;var s=this.parentNode.querySelector('source');if(s){s.remove();this.src=this.getAttribute('src')}"></picture></a>
-            <a class="biz-card__name" href="/products/40-30-5/">צלופן להפרדה 40*30 5 ק&quot;ג</a>
-            <div class="biz-card__price">₪149 <small>לפני מע״מ</small></div>
-            <div class="biz-ctl" data-p="{&quot;id&quot;:899,&quot;name&quot;:&quot;צלופן להפרדה 40*30 5 ק\&quot;ג&quot;,&quot;price&quot;:149,&quot;unit&quot;:&quot;&quot;,&quot;imageUrl&quot;:&quot;/items/916.jpg?v=1772922596629&quot;,&quot;slug&quot;:&quot;40-30-5&quot;}">
-              <button type="button" class="biz-add" aria-label="הוספה לסל: צלופן להפרדה 40*30 5 ק&quot;ג">הוספה לסל</button>
-              <div class="biz-qty" hidden>
-                <button type="button" class="biz-q" data-d="-1" aria-label="אחד פחות: צלופן להפרדה 40*30 5 ק&quot;ג">−</button>
-                <span class="biz-qty__n" aria-live="polite">0</span>
-                <button type="button" class="biz-q" data-d="1" aria-label="עוד אחד: צלופן להפרדה 40*30 5 ק&quot;ג">+</button>
-              </div>
-            </div>
-          </li>
+
+      <ul class="biz-flow">
+        <li class="biz-sub biz-sub--3">
+          <div class="biz-sub__head">
+            <h3 id="bizSub39">ניירות, עטיפה ושקיות מזון</h3>
+            <a class="biz-sub__all" href="/category/food-packaging-delivery-solutions/food-wrapping-paper-bags-wholesale/" aria-describedby="bizSub39">לכל המבחר <i class="fas fa-chevron-left" aria-hidden="true"></i></a>
+          </div>
+          <ul class="biz-grid">
+              <li class="biz-card">
+                <a class="biz-card__img" href="/products/cling-6/" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="/items/724-thumb.webp?v=1772920828702 258w, /items/724.webp?v=1772920828702 512w" sizes="(max-width: 560px) 45vw, 200px"><img src="/items/724.jpg?v=1772920828702" alt="נילון נצמד מכונה - 6 ק&quot;ג" width="200" height="200" loading="eager" decoding="async" onerror="this.onerror=null;var s=this.parentNode.querySelector('source');if(s){s.remove();this.src=this.getAttribute('src')}"></picture></a>
+                <a class="biz-card__name" href="/products/cling-6/">נילון נצמד מכונה - 6 ק&quot;ג</a>
+                <div class="biz-card__price">₪75 <small>לפני מע״מ</small></div>
+                <div class="biz-ctl" data-p="{&quot;id&quot;:708,&quot;name&quot;:&quot;נילון נצמד מכונה - 6 ק\&quot;ג&quot;,&quot;price&quot;:75,&quot;unit&quot;:&quot;&quot;,&quot;imageUrl&quot;:&quot;/items/724.jpg?v=1772920828702&quot;,&quot;slug&quot;:&quot;cling-6&quot;}">
+                  <button type="button" class="biz-add" aria-label="הוספה לסל: נילון נצמד מכונה - 6 ק&quot;ג">הוספה לסל</button>
+                  <div class="biz-qty" hidden>
+                    <button type="button" class="biz-q" data-d="-1" aria-label="אחד פחות: נילון נצמד מכונה - 6 ק&quot;ג">−</button>
+                    <span class="biz-qty__n" aria-live="polite">0</span>
+                    <button type="button" class="biz-q" data-d="1" aria-label="עוד אחד: נילון נצמד מכונה - 6 ק&quot;ג">+</button>
+                  </div>
+                </div>
+              </li>
+              <li class="biz-card">
+                <a class="biz-card__img" href="/products/weighing-bags-1kg/#size=35*25" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="/items/820-thumb.webp?v=1772921644534 258w, /items/820.webp?v=1772921644534 512w" sizes="(max-width: 560px) 45vw, 200px"><img src="/items/820.jpg?v=1772921644534" alt="שקיות שקילה נילון 35*25 ל - 1 ק&quot;ג" width="200" height="200" loading="eager" decoding="async" onerror="this.onerror=null;var s=this.parentNode.querySelector('source');if(s){s.remove();this.src=this.getAttribute('src')}"></picture></a>
+                <a class="biz-card__name" href="/products/weighing-bags-1kg/#size=35*25">שקיות שקילה נילון 35*25 ל - 1 ק&quot;ג</a>
+                <div class="biz-card__price">₪14 <small>לפני מע״מ</small></div>
+                <div class="biz-ctl" data-p="{&quot;id&quot;:803,&quot;name&quot;:&quot;שקיות שקילה נילון 35*25 ל - 1 ק\&quot;ג&quot;,&quot;price&quot;:14,&quot;unit&quot;:&quot;&quot;,&quot;imageUrl&quot;:&quot;/items/820.jpg?v=1772921644534&quot;,&quot;slug&quot;:&quot;weighing-bags-1kg&quot;}">
+                  <button type="button" class="biz-add" aria-label="הוספה לסל: שקיות שקילה נילון 35*25 ל - 1 ק&quot;ג">הוספה לסל</button>
+                  <div class="biz-qty" hidden>
+                    <button type="button" class="biz-q" data-d="-1" aria-label="אחד פחות: שקיות שקילה נילון 35*25 ל - 1 ק&quot;ג">−</button>
+                    <span class="biz-qty__n" aria-live="polite">0</span>
+                    <button type="button" class="biz-q" data-d="1" aria-label="עוד אחד: שקיות שקילה נילון 35*25 ל - 1 ק&quot;ג">+</button>
+                  </div>
+                </div>
+              </li>
+              <li class="biz-card">
+                <a class="biz-card__img" href="/products/40-30-5/" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="/items/916-thumb.webp?v=1772922596629 258w, /items/916.webp?v=1772922596629 512w" sizes="(max-width: 560px) 45vw, 200px"><img src="/items/916.jpg?v=1772922596629" alt="צלופן להפרדה 40*30 5 ק&quot;ג" width="200" height="200" loading="eager" decoding="async" onerror="this.onerror=null;var s=this.parentNode.querySelector('source');if(s){s.remove();this.src=this.getAttribute('src')}"></picture></a>
+                <a class="biz-card__name" href="/products/40-30-5/">צלופן להפרדה 40*30 5 ק&quot;ג</a>
+                <div class="biz-card__price">₪149 <small>לפני מע״מ</small></div>
+                <div class="biz-ctl" data-p="{&quot;id&quot;:899,&quot;name&quot;:&quot;צלופן להפרדה 40*30 5 ק\&quot;ג&quot;,&quot;price&quot;:149,&quot;unit&quot;:&quot;&quot;,&quot;imageUrl&quot;:&quot;/items/916.jpg?v=1772922596629&quot;,&quot;slug&quot;:&quot;40-30-5&quot;}">
+                  <button type="button" class="biz-add" aria-label="הוספה לסל: צלופן להפרדה 40*30 5 ק&quot;ג">הוספה לסל</button>
+                  <div class="biz-qty" hidden>
+                    <button type="button" class="biz-q" data-d="-1" aria-label="אחד פחות: צלופן להפרדה 40*30 5 ק&quot;ג">−</button>
+                    <span class="biz-qty__n" aria-live="polite">0</span>
+                    <button type="button" class="biz-q" data-d="1" aria-label="עוד אחד: צלופן להפרדה 40*30 5 ק&quot;ג">+</button>
+                  </div>
+                </div>
+              </li>
+          </ul>
+        </li>
+        <li class="biz-sub biz-sub--2">
+          <div class="biz-sub__head">
+            <h3 id="bizSub31">כפפות חד-פעמיות</h3>
+            <a class="biz-sub__all" href="/category/safety-ppe-equipment-for-business/disposable-gloves-wholesale/" aria-describedby="bizSub31">לכל המבחר <i class="fas fa-chevron-left" aria-hidden="true"></i></a>
+          </div>
+          <ul class="biz-grid">
+              <li class="biz-card">
+                <a class="biz-card__img" href="/products/nitrile-black-perfect/#size=L" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="/items/35-thumb.webp?v=1772913409257 258w, /items/35.webp?v=1772913409257 512w" sizes="(max-width: 560px) 45vw, 200px"><img src="/items/35.jpg?v=1772913409257" alt="נטריל שחור (Perfect) - מידה L - (100 יח) - ללא אבקה" width="200" height="200" loading="eager" decoding="async" onerror="this.onerror=null;var s=this.parentNode.querySelector('source');if(s){s.remove();this.src=this.getAttribute('src')}"></picture></a>
+                <a class="biz-card__name" href="/products/nitrile-black-perfect/#size=L">נטריל שחור (Perfect) - מידה L - (100 יח) - ללא אבקה</a>
+                <div class="biz-card__price">₪18 <small>לפני מע״מ</small></div>
+                <div class="biz-ctl" data-p="{&quot;id&quot;:19,&quot;name&quot;:&quot;נטריל שחור (Perfect) - מידה L - (100 יח) - ללא אבקה&quot;,&quot;price&quot;:18,&quot;unit&quot;:&quot;&quot;,&quot;imageUrl&quot;:&quot;/items/35.jpg?v=1772913409257&quot;,&quot;slug&quot;:&quot;nitrile-black-perfect&quot;}">
+                  <button type="button" class="biz-add" aria-label="הוספה לסל: נטריל שחור (Perfect) - מידה L - (100 יח) - ללא אבקה">הוספה לסל</button>
+                  <div class="biz-qty" hidden>
+                    <button type="button" class="biz-q" data-d="-1" aria-label="אחד פחות: נטריל שחור (Perfect) - מידה L - (100 יח) - ללא אבקה">−</button>
+                    <span class="biz-qty__n" aria-live="polite">0</span>
+                    <button type="button" class="biz-q" data-d="1" aria-label="עוד אחד: נטריל שחור (Perfect) - מידה L - (100 יח) - ללא אבקה">+</button>
+                  </div>
+                </div>
+              </li>
+              <li class="biz-card">
+                <a class="biz-card__img" href="/products/nitrile-black-perfect/#size=XL" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="/items/37-thumb.webp?v=1772913487228 258w, /items/37.webp?v=1772913487228 512w" sizes="(max-width: 560px) 45vw, 200px"><img src="/items/37.jpg?v=1772913487228" alt="נטריל שחור (Perfect) - מידה XL - (100 יח) - ללא אבקה" width="200" height="200" loading="lazy" decoding="async" onerror="this.onerror=null;var s=this.parentNode.querySelector('source');if(s){s.remove();this.src=this.getAttribute('src')}"></picture></a>
+                <a class="biz-card__name" href="/products/nitrile-black-perfect/#size=XL">נטריל שחור (Perfect) - מידה XL - (100 יח) - ללא אבקה</a>
+                <div class="biz-card__price">₪18 <small>לפני מע״מ</small></div>
+                <div class="biz-ctl" data-p="{&quot;id&quot;:21,&quot;name&quot;:&quot;נטריל שחור (Perfect) - מידה XL - (100 יח) - ללא אבקה&quot;,&quot;price&quot;:18,&quot;unit&quot;:&quot;&quot;,&quot;imageUrl&quot;:&quot;/items/37.jpg?v=1772913487228&quot;,&quot;slug&quot;:&quot;nitrile-black-perfect&quot;}">
+                  <button type="button" class="biz-add" aria-label="הוספה לסל: נטריל שחור (Perfect) - מידה XL - (100 יח) - ללא אבקה">הוספה לסל</button>
+                  <div class="biz-qty" hidden>
+                    <button type="button" class="biz-q" data-d="-1" aria-label="אחד פחות: נטריל שחור (Perfect) - מידה XL - (100 יח) - ללא אבקה">−</button>
+                    <span class="biz-qty__n" aria-live="polite">0</span>
+                    <button type="button" class="biz-q" data-d="1" aria-label="עוד אחד: נטריל שחור (Perfect) - מידה XL - (100 יח) - ללא אבקה">+</button>
+                  </div>
+                </div>
+              </li>
+          </ul>
+        </li>
           <li class="biz-card">
             <a class="biz-card__img" href="/products/bags-white-15-30-60-large/" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="/items/744-thumb.webp?v=1772921021252 258w, /items/744.webp?v=1772921021252 512w" sizes="(max-width: 560px) 45vw, 200px"><img src="/items/744.jpg?v=1772921021252" alt="שקיות גופיה לבן נקי - 15 ק&quot;ג 30*60 (גדול)" width="200" height="200" loading="lazy" decoding="async" onerror="this.onerror=null;var s=this.parentNode.querySelector('source');if(s){s.remove();this.src=this.getAttribute('src')}"></picture></a>
+            <a class="biz-card__sub" href="/category/heavy-duty-garbage-bags-wholesale/retail-service-bags-wholesale/">שקיות שירות וחנות <i class="fas fa-chevron-left" aria-hidden="true"></i></a>
             <a class="biz-card__name" href="/products/bags-white-15-30-60-large/">שקיות גופיה לבן נקי - 15 ק&quot;ג 30*60 (גדול)</a>
             <div class="biz-card__price">₪210 <small>לפני מע״מ</small></div>
             <div class="biz-ctl" data-p="{&quot;id&quot;:728,&quot;name&quot;:&quot;שקיות גופיה לבן נקי - 15 ק\&quot;ג 30*60 (גדול)&quot;,&quot;price&quot;:210,&quot;unit&quot;:&quot;&quot;,&quot;imageUrl&quot;:&quot;/items/744.jpg?v=1772921021252&quot;,&quot;slug&quot;:&quot;bags-white-15-30-60-large&quot;}">
@@ -333,6 +366,7 @@
           </li>
           <li class="biz-card">
             <a class="biz-card__img" href="/products/paper-industrial-blinx-28/" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="/items/664-thumb.webp?v=1780512740930 258w, /items/664.webp?v=1780512740930 512w" sizes="(max-width: 560px) 45vw, 200px"><img src="/items/664.jpg?v=1780512740930" alt="נייר תעשייתי Blinx 28 ס&quot;מ" width="200" height="200" loading="lazy" decoding="async" onerror="this.onerror=null;var s=this.parentNode.querySelector('source');if(s){s.remove();this.src=this.getAttribute('src')}"></picture></a>
+            <a class="biz-card__sub" href="/category/bulk-paper-towel-office-supplies/industrial-paper-rolls-wholesale/">נייר תעשייתי <i class="fas fa-chevron-left" aria-hidden="true"></i></a>
             <a class="biz-card__name" href="/products/paper-industrial-blinx-28/">נייר תעשייתי Blinx 28 ס&quot;מ</a>
             <div class="biz-card__price">₪69 <small>לפני מע״מ</small></div>
             <div class="biz-ctl" data-p="{&quot;id&quot;:648,&quot;name&quot;:&quot;נייר תעשייתי Blinx 28 ס\&quot;מ&quot;,&quot;price&quot;:69,&quot;unit&quot;:&quot;&quot;,&quot;imageUrl&quot;:&quot;/items/664.jpg?v=1780512740930&quot;,&quot;slug&quot;:&quot;paper-industrial-blinx-28&quot;}">
@@ -344,58 +378,66 @@
               </div>
             </div>
           </li>
-          <li class="biz-card">
-            <a class="biz-card__img" href="/products/tray-foam-absorbent-ribs-480/#size=%D7%A9%D7%97%D7%95%D7%A8" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="/items/722-thumb.webp?v=1772920779943 258w, /items/722.webp?v=1772920779943 512w" sizes="(max-width: 560px) 45vw, 200px"><img src="/items/722.jpg?v=1772920779943" alt="מגש קלקר סופג שחור - צלעות 480 יח&#39;" width="200" height="200" loading="lazy" decoding="async" onerror="this.onerror=null;var s=this.parentNode.querySelector('source');if(s){s.remove();this.src=this.getAttribute('src')}"></picture></a>
-            <a class="biz-card__name" href="/products/tray-foam-absorbent-ribs-480/#size=%D7%A9%D7%97%D7%95%D7%A8">מגש קלקר סופג שחור - צלעות 480 יח&#39;</a>
-            <div class="biz-card__price">₪290 <small>לפני מע״מ</small></div>
-            <div class="biz-ctl" data-p="{&quot;id&quot;:706,&quot;name&quot;:&quot;מגש קלקר סופג שחור - צלעות 480 יח&#39;&quot;,&quot;price&quot;:290,&quot;unit&quot;:&quot;&quot;,&quot;imageUrl&quot;:&quot;/items/722.jpg?v=1772920779943&quot;,&quot;slug&quot;:&quot;tray-foam-absorbent-ribs-480&quot;}">
-              <button type="button" class="biz-add" aria-label="הוספה לסל: מגש קלקר סופג שחור - צלעות 480 יח&#39;">הוספה לסל</button>
-              <div class="biz-qty" hidden>
-                <button type="button" class="biz-q" data-d="-1" aria-label="אחד פחות: מגש קלקר סופג שחור - צלעות 480 יח&#39;">−</button>
-                <span class="biz-qty__n" aria-live="polite">0</span>
-                <button type="button" class="biz-q" data-d="1" aria-label="עוד אחד: מגש קלקר סופג שחור - צלעות 480 יח&#39;">+</button>
-              </div>
-            </div>
-          </li>
-          <li class="biz-card">
-            <a class="biz-card__img" href="/products/tray-foam-absorbent-ribs-480/#size=%D7%90%D7%93%D7%95%D7%9D" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="/items/912-thumb.webp?v=1772922529168 258w, /items/912.webp?v=1772922529168 512w" sizes="(max-width: 560px) 45vw, 200px"><img src="/items/912.jpg?v=1772922529168" alt="מגש קלקר סופג אדום - צלעות 480 יח&#39;" width="200" height="200" loading="lazy" decoding="async" onerror="this.onerror=null;var s=this.parentNode.querySelector('source');if(s){s.remove();this.src=this.getAttribute('src')}"></picture></a>
-            <a class="biz-card__name" href="/products/tray-foam-absorbent-ribs-480/#size=%D7%90%D7%93%D7%95%D7%9D">מגש קלקר סופג אדום - צלעות 480 יח&#39;</a>
-            <div class="biz-card__price">₪290 <small>לפני מע״מ</small></div>
-            <div class="biz-ctl" data-p="{&quot;id&quot;:895,&quot;name&quot;:&quot;מגש קלקר סופג אדום - צלעות 480 יח&#39;&quot;,&quot;price&quot;:290,&quot;unit&quot;:&quot;&quot;,&quot;imageUrl&quot;:&quot;/items/912.jpg?v=1772922529168&quot;,&quot;slug&quot;:&quot;tray-foam-absorbent-ribs-480&quot;}">
-              <button type="button" class="biz-add" aria-label="הוספה לסל: מגש קלקר סופג אדום - צלעות 480 יח&#39;">הוספה לסל</button>
-              <div class="biz-qty" hidden>
-                <button type="button" class="biz-q" data-d="-1" aria-label="אחד פחות: מגש קלקר סופג אדום - צלעות 480 יח&#39;">−</button>
-                <span class="biz-qty__n" aria-live="polite">0</span>
-                <button type="button" class="biz-q" data-d="1" aria-label="עוד אחד: מגש קלקר סופג אדום - צלעות 480 יח&#39;">+</button>
-              </div>
-            </div>
-          </li>
-          <li class="biz-card">
-            <a class="biz-card__img" href="/products/tray-foam-regular-thighs-600/#size=%D7%A9%D7%97%D7%95%D7%A8" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="/items/726-thumb.webp?v=1772920860432 258w, /items/726.webp?v=1772920860432 512w" sizes="(max-width: 560px) 45vw, 200px"><img src="/items/726.jpg?v=1772920860432" alt="מגש קלקר רגיל שחור - כרעיים 600 יח&#39;" width="200" height="200" loading="lazy" decoding="async" onerror="this.onerror=null;var s=this.parentNode.querySelector('source');if(s){s.remove();this.src=this.getAttribute('src')}"></picture></a>
-            <a class="biz-card__name" href="/products/tray-foam-regular-thighs-600/#size=%D7%A9%D7%97%D7%95%D7%A8">מגש קלקר רגיל שחור - כרעיים 600 יח&#39;</a>
-            <div class="biz-card__price">₪236 <small>לפני מע״מ</small></div>
-            <div class="biz-ctl" data-p="{&quot;id&quot;:710,&quot;name&quot;:&quot;מגש קלקר רגיל שחור - כרעיים 600 יח&#39;&quot;,&quot;price&quot;:236,&quot;unit&quot;:&quot;&quot;,&quot;imageUrl&quot;:&quot;/items/726.jpg?v=1772920860432&quot;,&quot;slug&quot;:&quot;tray-foam-regular-thighs-600&quot;}">
-              <button type="button" class="biz-add" aria-label="הוספה לסל: מגש קלקר רגיל שחור - כרעיים 600 יח&#39;">הוספה לסל</button>
-              <div class="biz-qty" hidden>
-                <button type="button" class="biz-q" data-d="-1" aria-label="אחד פחות: מגש קלקר רגיל שחור - כרעיים 600 יח&#39;">−</button>
-                <span class="biz-qty__n" aria-live="polite">0</span>
-                <button type="button" class="biz-q" data-d="1" aria-label="עוד אחד: מגש קלקר רגיל שחור - כרעיים 600 יח&#39;">+</button>
-              </div>
-            </div>
-          </li>
-          <li class="biz-card">
-            <a class="biz-card__img" href="/products/tray-foam-absorbent-schnitzel-500/#size=%D7%A9%D7%97%D7%95%D7%A8" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="/items/906-thumb.webp?v=1772922393670 258w, /items/906.webp?v=1772922393670 512w" sizes="(max-width: 560px) 45vw, 200px"><img src="/items/906.jpg?v=1772922393670" alt="מגש קלקר סופג שחור - שניצל 500 יח&#39;" width="200" height="200" loading="lazy" decoding="async" onerror="this.onerror=null;var s=this.parentNode.querySelector('source');if(s){s.remove();this.src=this.getAttribute('src')}"></picture></a>
-            <a class="biz-card__name" href="/products/tray-foam-absorbent-schnitzel-500/#size=%D7%A9%D7%97%D7%95%D7%A8">מגש קלקר סופג שחור - שניצל 500 יח&#39;</a>
-            <div class="biz-card__price">₪200 <small>לפני מע״מ</small></div>
-            <div class="biz-ctl" data-p="{&quot;id&quot;:889,&quot;name&quot;:&quot;מגש קלקר סופג שחור - שניצל 500 יח&#39;&quot;,&quot;price&quot;:200,&quot;unit&quot;:&quot;&quot;,&quot;imageUrl&quot;:&quot;/items/906.jpg?v=1772922393670&quot;,&quot;slug&quot;:&quot;tray-foam-absorbent-schnitzel-500&quot;}">
-              <button type="button" class="biz-add" aria-label="הוספה לסל: מגש קלקר סופג שחור - שניצל 500 יח&#39;">הוספה לסל</button>
-              <div class="biz-qty" hidden>
-                <button type="button" class="biz-q" data-d="-1" aria-label="אחד פחות: מגש קלקר סופג שחור - שניצל 500 יח&#39;">−</button>
-                <span class="biz-qty__n" aria-live="polite">0</span>
-                <button type="button" class="biz-q" data-d="1" aria-label="עוד אחד: מגש קלקר סופג שחור - שניצל 500 יח&#39;">+</button>
-              </div>
-            </div>
-          </li>
+        <li class="biz-sub biz-sub--4">
+          <div class="biz-sub__head">
+            <h3 id="bizSub24">מגשי קלקר</h3>
+            <a class="biz-sub__all" href="/category/food-packaging-delivery-solutions/cardboard-trays-wholesale/" aria-describedby="bizSub24">לכל המבחר <i class="fas fa-chevron-left" aria-hidden="true"></i></a>
+          </div>
+          <ul class="biz-grid">
+              <li class="biz-card">
+                <a class="biz-card__img" href="/products/tray-foam-absorbent-ribs-480/#size=%D7%A9%D7%97%D7%95%D7%A8" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="/items/722-thumb.webp?v=1772920779943 258w, /items/722.webp?v=1772920779943 512w" sizes="(max-width: 560px) 45vw, 200px"><img src="/items/722.jpg?v=1772920779943" alt="מגש קלקר סופג שחור - צלעות 480 יח&#39;" width="200" height="200" loading="lazy" decoding="async" onerror="this.onerror=null;var s=this.parentNode.querySelector('source');if(s){s.remove();this.src=this.getAttribute('src')}"></picture></a>
+                <a class="biz-card__name" href="/products/tray-foam-absorbent-ribs-480/#size=%D7%A9%D7%97%D7%95%D7%A8">מגש קלקר סופג שחור - צלעות 480 יח&#39;</a>
+                <div class="biz-card__price">₪290 <small>לפני מע״מ</small></div>
+                <div class="biz-ctl" data-p="{&quot;id&quot;:706,&quot;name&quot;:&quot;מגש קלקר סופג שחור - צלעות 480 יח&#39;&quot;,&quot;price&quot;:290,&quot;unit&quot;:&quot;&quot;,&quot;imageUrl&quot;:&quot;/items/722.jpg?v=1772920779943&quot;,&quot;slug&quot;:&quot;tray-foam-absorbent-ribs-480&quot;}">
+                  <button type="button" class="biz-add" aria-label="הוספה לסל: מגש קלקר סופג שחור - צלעות 480 יח&#39;">הוספה לסל</button>
+                  <div class="biz-qty" hidden>
+                    <button type="button" class="biz-q" data-d="-1" aria-label="אחד פחות: מגש קלקר סופג שחור - צלעות 480 יח&#39;">−</button>
+                    <span class="biz-qty__n" aria-live="polite">0</span>
+                    <button type="button" class="biz-q" data-d="1" aria-label="עוד אחד: מגש קלקר סופג שחור - צלעות 480 יח&#39;">+</button>
+                  </div>
+                </div>
+              </li>
+              <li class="biz-card">
+                <a class="biz-card__img" href="/products/tray-foam-absorbent-ribs-480/#size=%D7%90%D7%93%D7%95%D7%9D" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="/items/912-thumb.webp?v=1772922529168 258w, /items/912.webp?v=1772922529168 512w" sizes="(max-width: 560px) 45vw, 200px"><img src="/items/912.jpg?v=1772922529168" alt="מגש קלקר סופג אדום - צלעות 480 יח&#39;" width="200" height="200" loading="lazy" decoding="async" onerror="this.onerror=null;var s=this.parentNode.querySelector('source');if(s){s.remove();this.src=this.getAttribute('src')}"></picture></a>
+                <a class="biz-card__name" href="/products/tray-foam-absorbent-ribs-480/#size=%D7%90%D7%93%D7%95%D7%9D">מגש קלקר סופג אדום - צלעות 480 יח&#39;</a>
+                <div class="biz-card__price">₪290 <small>לפני מע״מ</small></div>
+                <div class="biz-ctl" data-p="{&quot;id&quot;:895,&quot;name&quot;:&quot;מגש קלקר סופג אדום - צלעות 480 יח&#39;&quot;,&quot;price&quot;:290,&quot;unit&quot;:&quot;&quot;,&quot;imageUrl&quot;:&quot;/items/912.jpg?v=1772922529168&quot;,&quot;slug&quot;:&quot;tray-foam-absorbent-ribs-480&quot;}">
+                  <button type="button" class="biz-add" aria-label="הוספה לסל: מגש קלקר סופג אדום - צלעות 480 יח&#39;">הוספה לסל</button>
+                  <div class="biz-qty" hidden>
+                    <button type="button" class="biz-q" data-d="-1" aria-label="אחד פחות: מגש קלקר סופג אדום - צלעות 480 יח&#39;">−</button>
+                    <span class="biz-qty__n" aria-live="polite">0</span>
+                    <button type="button" class="biz-q" data-d="1" aria-label="עוד אחד: מגש קלקר סופג אדום - צלעות 480 יח&#39;">+</button>
+                  </div>
+                </div>
+              </li>
+              <li class="biz-card">
+                <a class="biz-card__img" href="/products/tray-foam-regular-thighs-600/#size=%D7%A9%D7%97%D7%95%D7%A8" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="/items/726-thumb.webp?v=1772920860432 258w, /items/726.webp?v=1772920860432 512w" sizes="(max-width: 560px) 45vw, 200px"><img src="/items/726.jpg?v=1772920860432" alt="מגש קלקר רגיל שחור - כרעיים 600 יח&#39;" width="200" height="200" loading="lazy" decoding="async" onerror="this.onerror=null;var s=this.parentNode.querySelector('source');if(s){s.remove();this.src=this.getAttribute('src')}"></picture></a>
+                <a class="biz-card__name" href="/products/tray-foam-regular-thighs-600/#size=%D7%A9%D7%97%D7%95%D7%A8">מגש קלקר רגיל שחור - כרעיים 600 יח&#39;</a>
+                <div class="biz-card__price">₪236 <small>לפני מע״מ</small></div>
+                <div class="biz-ctl" data-p="{&quot;id&quot;:710,&quot;name&quot;:&quot;מגש קלקר רגיל שחור - כרעיים 600 יח&#39;&quot;,&quot;price&quot;:236,&quot;unit&quot;:&quot;&quot;,&quot;imageUrl&quot;:&quot;/items/726.jpg?v=1772920860432&quot;,&quot;slug&quot;:&quot;tray-foam-regular-thighs-600&quot;}">
+                  <button type="button" class="biz-add" aria-label="הוספה לסל: מגש קלקר רגיל שחור - כרעיים 600 יח&#39;">הוספה לסל</button>
+                  <div class="biz-qty" hidden>
+                    <button type="button" class="biz-q" data-d="-1" aria-label="אחד פחות: מגש קלקר רגיל שחור - כרעיים 600 יח&#39;">−</button>
+                    <span class="biz-qty__n" aria-live="polite">0</span>
+                    <button type="button" class="biz-q" data-d="1" aria-label="עוד אחד: מגש קלקר רגיל שחור - כרעיים 600 יח&#39;">+</button>
+                  </div>
+                </div>
+              </li>
+              <li class="biz-card">
+                <a class="biz-card__img" href="/products/tray-foam-absorbent-schnitzel-500/#size=%D7%A9%D7%97%D7%95%D7%A8" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="/items/906-thumb.webp?v=1772922393670 258w, /items/906.webp?v=1772922393670 512w" sizes="(max-width: 560px) 45vw, 200px"><img src="/items/906.jpg?v=1772922393670" alt="מגש קלקר סופג שחור - שניצל 500 יח&#39;" width="200" height="200" loading="lazy" decoding="async" onerror="this.onerror=null;var s=this.parentNode.querySelector('source');if(s){s.remove();this.src=this.getAttribute('src')}"></picture></a>
+                <a class="biz-card__name" href="/products/tray-foam-absorbent-schnitzel-500/#size=%D7%A9%D7%97%D7%95%D7%A8">מגש קלקר סופג שחור - שניצל 500 יח&#39;</a>
+                <div class="biz-card__price">₪200 <small>לפני מע״מ</small></div>
+                <div class="biz-ctl" data-p="{&quot;id&quot;:889,&quot;name&quot;:&quot;מגש קלקר סופג שחור - שניצל 500 יח&#39;&quot;,&quot;price&quot;:200,&quot;unit&quot;:&quot;&quot;,&quot;imageUrl&quot;:&quot;/items/906.jpg?v=1772922393670&quot;,&quot;slug&quot;:&quot;tray-foam-absorbent-schnitzel-500&quot;}">
+                  <button type="button" class="biz-add" aria-label="הוספה לסל: מגש קלקר סופג שחור - שניצל 500 יח&#39;">הוספה לסל</button>
+                  <div class="biz-qty" hidden>
+                    <button type="button" class="biz-q" data-d="-1" aria-label="אחד פחות: מגש קלקר סופג שחור - שניצל 500 יח&#39;">−</button>
+                    <span class="biz-qty__n" aria-live="polite">0</span>
+                    <button type="button" class="biz-q" data-d="1" aria-label="עוד אחד: מגש קלקר סופג שחור - שניצל 500 יח&#39;">+</button>
+                  </div>
+                </div>
+              </li>
+          </ul>
+        </li>
       </ul>
     </section>
 

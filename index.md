@@ -58,7 +58,7 @@ lang: he
 - **[סופרים ומכולות](https://ymarket.co.il/business/supermarkets/):** מוצרי צריכה שוטפת, שקיות ואריזות במחירי סיטונאות.
 - **[מרכזי ספורט ובריכות](https://ymarket.co.il/business/sports-centers-pools/):** ניקיון, טואלטיקה ונייר לחדרי כושר, בריכות ומרכזים.
 - **[גנים ומעונות](https://ymarket.co.il/business/kindergartens/):** נייר, מגבונים, סבון ידיים, חד פעמי וחומרי ניקוי.
-- **[בתי כנסת](https://ymarket.co.il/synagogue-supplies/):** נייר, חד פעמי לקידוש וכיבוד, וניקיון לפני שבת.
+- **[בתי כנסת](https://ymarket.co.il/business/synagogues/):** נייר, חד פעמי לקידוש וכיבוד, וניקיון לפני שבת.
 
 ## משלוחים
 

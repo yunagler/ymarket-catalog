@@ -61,6 +61,33 @@ const NO_PHOTO = new Set(readJson('data/no-photo.json', { ids: [] }).ids || [])
 const byId = new Map(catalog.items.map(i => [i.id, i]))
 const offerBySlug = new Map(offers.map(o => [o.slug, o]))
 
+// Sub-categories (a category with a parent) that an item is listed in, in the item's own
+// order, each with its live page. An item's first listed sub-category is its main one.
+const catBySlug = new Map((catalog.categories || []).map(c => [c.slug, c]))
+const catById = new Map((catalog.categories || []).map(c => [c.id, c]))
+function subcatsOf(p) {
+  const out = []
+  for (const slug of p.categorySlugs || []) {
+    const c = catBySlug.get(slug)
+    if (!c || !c.parentId || !c.seoSlug || out.some(x => x.id === c.id)) continue
+    const chain = [c.seoSlug]
+    for (let up = catById.get(c.parentId); up; up = catById.get(up.parentId)) chain.unshift(up.seoSlug || up.slug)
+    const href = `/category/${chain.join('/')}/`
+    if (!fs.existsSync(path.join(ROOT, href, 'index.html'))) continue
+    out.push({ id: c.id, name: String(c.name || '').trim(), href })
+  }
+  // a store with no sub-categories (המטבחון): the item's way in is the store page
+  if (!out.length) {
+    let root = catBySlug.get(p.categorySlug)
+    while (root && root.parentId) root = catById.get(root.parentId)
+    if (root && root.seoSlug && fs.existsSync(path.join(ROOT, 'category', root.seoSlug, 'index.html'))) {
+      const store = STORES[root.seoSlug]
+      out.push({ id: root.id, name: String((store && store.name) || root.name || '').trim(), href: `/category/${root.seoSlug}/` })
+    }
+  }
+  return out
+}
+
 // Variant groups with 2+ members have one page at the group's seoSlug; the members'
 // own pages are redirect stubs (same rule as build/generate-products.js).
 const groupDefs = new Map((catalog.variantGroups || []).map(g => [g.id, g]))
@@ -147,6 +174,31 @@ const FACTS = `
 // copied from the offer pages (build/generate-offers.js)
 const KIT_PROMISES = ['החיוב רק אחרי האספקה', 'חשבונית מס כחוק לכל הזמנה', 'משלוח חינם בגוש דן ובכל הזמנה מעל ₪2,000 לפני מע"מ']
 
+// The product grid has a fixed column count per screen width, so a sub-category frame can span
+// exactly its products' columns (a full row at most) and its cards line up with the lone ones.
+const FLOW_MAX = 12
+const FLOW_COLS = [[null, 560, 2], [561, 760, 3], [761, 1000, 4], [1001, null, 5]]
+// A frame with more products than the row has columns takes the whole row and lays its cards out
+// in the row's column count, or one fewer or (from 4 columns up) one more, whichever leaves the
+// fewest empty cells: 6 products on a 5-column screen sit in one row, not five and one.
+function innerCols(n, cols) {
+  if (n <= cols) return n
+  const opts = [cols, cols >= 4 ? cols + 1 : 0, cols - 1 >= 2 ? cols - 1 : 0].filter(Boolean)
+  const holes = c => (c - (n % c)) % c
+  return opts.reduce((best, c) => (holes(c) < holes(best) ? c : best))
+}
+const FLOW_CSS = FLOW_COLS.map(([lo, hi, cols]) => {
+  const rules = [`.biz-flow{grid-template-columns:repeat(${cols},minmax(0,1fr))}`]
+  // beside a frame narrower than the row, lone products are placed after the frames and
+  // backfill the cells they leave, so no hole opens mid-list; a phone keeps the page order
+  if (cols > 2) rules.push('.biz-flow>.biz-card{order:1}')
+  for (let n = 2; n <= FLOW_MAX; n++) {
+    rules.push(`.biz-sub--${n}{grid-column:span ${Math.min(n, cols)}}.biz-sub--${n}>.biz-grid{grid-template-columns:repeat(${innerCols(n, cols)},minmax(0,1fr))}`)
+  }
+  const q = [lo && `(min-width:${lo}px)`, hi && `(max-width:${hi}px)`].filter(Boolean).join(' and ')
+  return `    @media ${q}{${rules.join('')}}`
+}).join('\n')
+
 const CSS = `
     .biz{max-width:1200px;margin:0 auto;padding:12px 16px 48px;color:#14233A}
     .biz :focus-visible{outline:3px solid #1B6FD1;outline-offset:2px}
@@ -197,12 +249,24 @@ const CSS = `
     .biz-btn--gold{background:#FFB020;color:#071A31}
     .biz-btn--ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55)}
     .biz-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;list-style:none;margin:0;padding:0}
+    .biz-flow{display:grid;grid-auto-flow:row dense;gap:14px;list-style:none;margin:0;padding:0}
+    @media (max-width:560px){.biz-flow{gap:10px}}
     @media (max-width:560px){.biz-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
     .biz-card{display:flex;flex-direction:column;gap:8px;min-width:0;padding:10px;background:#fff;border:1px solid rgba(12,35,64,.08);border-radius:20px;box-shadow:-1px 2px 4px rgba(7,26,49,.05),-2px 6px 14px -8px rgba(7,26,49,.12)}
     .biz-card__img{display:grid;place-items:center;aspect-ratio:1;border-radius:14px;background:#F3F6FA;overflow:hidden}
     .biz-card__img picture{display:contents}
     .biz-card__img img{width:auto;height:auto;max-width:84%;max-height:84%;object-fit:contain;border-radius:8px}
     .biz-card__name{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.7em;color:#14233A;text-decoration:none;font-weight:600;font-size:.92rem;line-height:1.35}
+${FLOW_CSS}
+    .biz-sub{display:flex;flex-direction:column;min-width:0;border:2px solid #4FA3E3;border-radius:24px;background:#EEF6FD;overflow:hidden}
+    .biz-sub__head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 16px 8px 8px;background:#4FA3E3;color:#071A31}
+    .biz-sub__head h3{margin:0;font-size:1.08rem;font-weight:800;color:#071A31}
+    .biz-sub__all{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;background:#fff;color:#0C2340;font-weight:800;font-size:.9rem;text-decoration:none;white-space:nowrap}
+    .biz-sub__all i{font-size:.7em}
+    .biz-sub>.biz-grid{flex:1;padding:12px;align-items:start}
+    @media (max-width:560px){.biz-sub>.biz-grid{padding:10px 8px}}
+    .biz-card__sub{display:flex;align-items:center;gap:5px;min-height:44px;margin:-6px 0 -10px;color:#1B6FD1;font-weight:700;font-size:.8rem;text-decoration:none;line-height:1.2}
+    .biz-card__sub i{font-size:.65em}
     .biz-card__price{margin-top:auto;font-weight:800;font-size:1.1rem;color:#0C2340}
     .biz-card__price small{font-weight:500;font-size:.72rem;color:#5E6E82}
     .biz-card__price s{color:#9AA6B5;font-weight:500;font-size:.85rem}
@@ -379,14 +443,66 @@ function cartItem(p, link) {
   return { id: p.id, name: String(p.name || '').trim(), price: p.saleNis, unit: p.unit || '', imageUrl: p.imageUrl || '', slug: link.slug }
 }
 
-function card(p, idx) {
+// The sub-category each product is shown under. An item listed in several takes its main
+// one when another product on the page shares it, else the first one that is shared, else
+// its main one. A sub-category with 2+ products on the page becomes a framed group. A segment
+// can name sub-categories it prefers (preferSub), taken first whenever an item is listed in one.
+function assignSubcats(products, prefer = []) {
+  const cands = new Map(products.map(p => [p.id, subcatsOf(p)]))
+  const count = new Map()
+  for (const list of cands.values()) for (const s of list) count.set(s.id, (count.get(s.id) || 0) + 1)
+  const pick = new Map()
+  for (const p of products) {
+    const list = cands.get(p.id)
+    pick.set(p.id, list.find(s => prefer.includes(s.name)) || list.find(s => count.get(s.id) > 1) || list[0] || null)
+  }
+  return pick
+}
+
+// Products in page order, in one grid: a framed group per shared sub-category (at the rank of
+// its best product) spans as many columns as it has products, up to a full row, and lone
+// products, each with its sub-category link, fill the cells beside it.
+function productBlocks(products, prefer) {
+  const pick = assignSubcats(products, prefer)
+  const members = new Map()
+  for (const p of products) {
+    const s = pick.get(p.id)
+    if (s) members.set(s.id, [...(members.get(s.id) || []), p])
+  }
+  const cells = []
+  const done = new Set()
+  let idx = 0
+  for (const p of products) {
+    if (done.has(p.id)) continue
+    const s = pick.get(p.id)
+    const group = s && members.get(s.id).length > 1 ? members.get(s.id) : null
+    if (!group) { done.add(p.id); cells.push(card(p, idx++, s)); continue }
+    group.forEach(x => done.add(x.id))
+    const hid = `bizSub${s.id}`
+    cells.push(`
+        <li class="biz-sub biz-sub--${Math.min(group.length, FLOW_MAX)}">
+          <div class="biz-sub__head">
+            <h3 id="${hid}">${esc(s.name)}</h3>
+            <a class="biz-sub__all" href="${esc(s.href)}" aria-describedby="${hid}">לכל המבחר <i class="fas fa-chevron-left" aria-hidden="true"></i></a>
+          </div>
+          <ul class="biz-grid">${group.map(x => card(x, idx++, null).replace(/\n/g, '\n    ')).join('')}
+          </ul>
+        </li>`)
+  }
+  return `
+      <ul class="biz-flow">${cells.join('')}
+      </ul>`
+}
+
+function card(p, idx, sub) {
   const link = resolveLink(p)
   const name = String(p.name || '').trim()
   const promo = p.productStatus === 'on_sale' && p.originalPrice > p.saleNis
   const loading = idx < 4 ? 'loading="eager"' : 'loading="lazy"'
   return `
           <li class="biz-card">
-            <a class="biz-card__img" href="${esc(link.href)}" tabindex="-1" aria-hidden="true">${pic(p.imageUrl, name, `width="200" height="200" ${loading} decoding="async"`)}</a>
+            <a class="biz-card__img" href="${esc(link.href)}" tabindex="-1" aria-hidden="true">${pic(p.imageUrl, name, `width="200" height="200" ${loading} decoding="async"`)}</a>${sub ? `
+            <a class="biz-card__sub" href="${esc(sub.href)}">${esc(sub.name)} <i class="fas fa-chevron-left" aria-hidden="true"></i></a>` : ''}
             <a class="biz-card__name" href="${esc(link.href)}">${esc(name)}</a>
             <div class="biz-card__price">${promo ? `<s>${money(p.originalPrice)}</s> ` : ''}${money(p.saleNis)} <small>לפני מע״מ</small></div>
             <div class="biz-ctl" data-p="${esc(JSON.stringify(cartItem(p, link)))}">
@@ -529,8 +645,7 @@ function buildSegment(seg, products) {
 ${kit.html}
     <section aria-labelledby="bizItems">
       <h2 id="bizItems">בוחרים ומוסיפים לסל</h2>
-      <ul class="biz-grid">${products.map(card).join('')}
-      </ul>
+${productBlocks(products, seg.preferSub)}
     </section>
 ${storesBlock(seg)}${guideBlock(seg)}${faqBlock(seg)}`
   const html = page({
