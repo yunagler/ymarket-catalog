@@ -57,6 +57,9 @@ lang: he
 - **[משרדים](https://ymarket.co.il/business/offices/):** נייר, ציוד משרדי, קפה וכיבוד, ניקיון וטואלטיקה.
 - **[סופרים ומכולות](https://ymarket.co.il/business/supermarkets/):** מוצרי צריכה שוטפת, שקיות ואריזות במחירי סיטונאות.
 - **[מרכזי ספורט ובריכות](https://ymarket.co.il/business/sports-centers-pools/):** ניקיון, טואלטיקה ונייר לחדרי כושר, בריכות ומרכזים.
+- **[מוסכים ומרכזי שירות לרכב](https://ymarket.co.il/business/garages/):** כפפות ניטריל, נייר תעשייתי, מסיר שומן, וקפה וכוסות לפינת ההמתנה.
+- **[מפעלים ותעשייה](https://ymarket.co.il/business/factories/):** כובעי אלבד, כיסויי נעליים, כפפות, נייר, וקפה וכוסות לחדר האוכל.
+- **[מספרות ומכוני יופי](https://ymarket.co.il/business/beauty-salons/):** כפפות ניטריל שחורות, נייר לעמדות, מגבונים וכוסות.
 - **[גנים ומעונות](https://ymarket.co.il/business/kindergartens/):** נייר, מגבונים, סבון ידיים, חד פעמי וחומרי ניקוי.
 - **[בתי כנסת](https://ymarket.co.il/business/synagogues/):** נייר, חד פעמי לקידוש וכיבוד, וניקיון לפני שבת.
 
