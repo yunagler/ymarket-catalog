@@ -36,7 +36,7 @@ const FIELDS = ['saleNis', 'originalPrice', 'discountPercent', 'promotionLabel',
 const MIN_ITEMS = 800;            // a smaller catalog means a broken export
 const MAX_PRICE_CHANGE_SHARE = 0.2; // more than this in one night → stop and let a person look
 const MAX_UNEXPECTED_PAGES = 10;   // pages that changed although none of their prices did
-const ALLOWED = [/^data\/products\.json$/, /^products\//, /^category\//, /^pricing\.md$/, /^pricing\//, /^prices\.csv$/, /^index\.html$/];
+const ALLOWED = [/^data\/products\.json$/, /^products\//, /^category\//, /^pricing\.md$/, /^pricing\//, /^prices\.csv$/, /^index\.html$/, /^business\//];
 
 const DRY = process.argv.includes('--dry-run');
 const FORCE = process.env.FORCE_REGEN === '1' || process.argv.includes('--force-regen');
@@ -371,6 +371,14 @@ async function main() {
   const priceById = new Map(site.map(i => [i.id, Number(i.saleNis)]));
   const railPatched = patchHomeRail(priceById);
   require('./generate-pricing').generatePricing();
+  // Shop-by-business pages show prices beside add-to-cart. Their generator is deterministic
+  // (no dates) and writes a file only when its content changed, so a rerun touches only the
+  // pages whose prices moved.
+  let businessNote = '';
+  if (fs.existsSync(path.join(ROOT, 'build', 'generate-business.js'))) {
+    try { businessNote = node('generate-business.js').trim().split(/\r?\n/).pop(); }
+    catch (e) { say(`⚠️ business pages: ${String(e.stderr || e.message).slice(0, 200)}`); }
+  }
 
   // ---- guard: only the expected files may change
   const files = changedFiles();
@@ -383,7 +391,7 @@ async function main() {
   const unexpectedPages = files.filter(f => f.startsWith('products/') && !expectedPages.has(f));
 
   say('');
-  say(`Regenerated: ${pageSlugs.size} product pages · store pages patched: ${storeStats.files} files / ${storeStats.cards} cards / ${storeStats.ldPrices} schema prices${storeStats.skipped ? ` (${storeStats.skipped} cards skipped: unknown encoding)` : ''} · product-page rail cards: ${railStats.cards} on ${railStats.files.length} pages · homepage rail cards: ${railPatched} · price list`);
+  say(`Regenerated: ${pageSlugs.size} product pages · store pages patched: ${storeStats.files} files / ${storeStats.cards} cards / ${storeStats.ldPrices} schema prices${storeStats.skipped ? ` (${storeStats.skipped} cards skipped: unknown encoding)` : ''} · product-page rail cards: ${railStats.cards} on ${railStats.files.length} pages · homepage rail cards: ${railPatched} · price list${businessNote ? ` · ${businessNote}` : ''}`);
   say(`Files changed: ${files.length} (product pages ${files.filter(f => f.startsWith('products/')).length}, store pages ${files.filter(f => f.startsWith('category/')).length})`);
   if (outside.length) say(`Outside the allowed set: ${outside.slice(0, 20).join(', ')}`);
   if (unexpectedPages.length) say(`Product pages changed without a price change (${unexpectedPages.length}): ${unexpectedPages.slice(0, 15).join(', ')}`);

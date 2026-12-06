@@ -35,7 +35,11 @@ FOOTER_PATTERN = re.compile(
     r'(?:[ \t]*<!--[^\n]*?FOOTER[^\n]*?-->[ \t]*\n)?'
     r'[ \t]*<footer\s+class="footer">'
     r'.*?'
-    r'</footer>',
+    r'</footer>'
+    # The include ends with the mobile column-toggle script after </footer>. Take it, and any
+    # copies an older run left behind, or every run adds one more and two cancel each other out.
+    r'(?:[ \t\r\n]*<script>\(function\(\)\{if\(!matchMedia\("\(max-width:768px\)"\)\.matches\)return;'
+    r'document\.querySelectorAll\("\.footer__col h4"\).*?</script>)*',
     re.DOTALL,
 )
 
