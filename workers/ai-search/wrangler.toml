@@ -9,8 +9,6 @@ routes = [{ pattern = "ymarket.co.il/ai-search", zone_name = "ymarket.co.il" }]
 
 [vars]
 ALLOWED_ORIGIN = "https://ymarket.co.il"
-# Region of the Amazon Bedrock endpoint. Claude Haiku 5.5 must be open for the AWS account there.
-AWS_REGION = "us-east-1"
 # CATALOG_URL = "https://ymarket.co.il/data/products.json"
 
 # 20 AI searches a minute per visitor IP.
@@ -19,4 +17,4 @@ name = "LIMITER"
 namespace_id = "1001"
 simple = { limit = 20, period = 60 }
 
-# Secret, set once (never in this file):  npx wrangler secret put AWS_BEARER_TOKEN_BEDROCK
+# Secret, set once (never in this file):  npx wrangler secret put ANTHROPIC_API_KEY
