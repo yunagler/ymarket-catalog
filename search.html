@@ -97,6 +97,8 @@
     .search-cam:focus-visible{outline:3px solid #FFB020;outline-offset:2px}
     .search-bar .search-cam i{position:static;transform:none;color:inherit;pointer-events:none}
     .ai-hint{margin:12px auto 0;max-width:640px;color:rgba(255,255,255,.7);font-size:var(--fs-sm)}
+    .ai-hint.cam-note{margin-top:8px;text-align:end;color:rgba(255,255,255,.85)}
+    .cam-note i{margin-inline-end:4px}
     .ai-photo{display:none;align-items:center;gap:10px;justify-content:center;margin:12px auto 0;color:#fff;font-size:var(--fs-sm)}
     .ai-photo img{width:44px;height:44px;object-fit:cover;border-radius:10px;border:2px solid rgba(255,255,255,.4)}
     .ai-photo button{background:none;border:0;color:#fff;text-decoration:underline;cursor:pointer;font:inherit}
@@ -217,10 +219,11 @@
       <div class="search-bar">
         <i class="fas fa-search"></i>
         <input type="text" id="searchInput" placeholder="מה העסק צריך? למשל: משהו שמוריד שומן מהתנור" autocomplete="off" enterkeyhint="search">
-        <button type="button" class="search-cam" id="searchCam" aria-label="חיפוש לפי תמונה"><i class="fas fa-camera"></i></button>
+        <button type="button" class="search-cam" id="searchCam" aria-label="חיפוש לפי תמונה" aria-describedby="camNote"><i class="fas fa-camera"></i></button>
         <input type="file" id="searchFile" accept="image/*" hidden>
       </div>
       <div class="ai-photo" id="aiPhoto"><img id="aiPhotoImg" alt="התמונה שהעליתם"><span>מחפשים לפי התמונה</span><button type="button" id="aiPhotoX">הסרה</button></div>
+      <p class="ai-hint cam-note" id="camNote"><i class="fas fa-camera" aria-hidden="true"></i> התמונה נשלחת לספק AI לצורך החיפוש</p>
       <p class="ai-hint">כתבו במילים שלכם או צלמו מוצר, ולחצו Enter לחיפוש חכם</p>
     </div>
   </section>
