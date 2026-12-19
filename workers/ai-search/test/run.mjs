@@ -60,6 +60,7 @@ check(requests.every((x) => x.headers.get('x-api-key') === 'test-key' || x.heade
 check(requests.every((x) => x.headers.get('anthropic-version')), 'sends an API version');
 check(r.groups[0].items[0].why === 'מתאים לבשר', 'item carries the AI reason');
 check(/מגש/.test(calls[1].messages[0].content[0].text), 'step 3 candidates include trays');
+check(/אל תכתוב שהמחיר/.test(calls[1].system), 'step 3 forbids unsupported price and quality claims');
 
 // 2. Photo request is sent as an image block.
 calls.length = 0;
