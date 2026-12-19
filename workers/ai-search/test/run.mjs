@@ -60,6 +60,7 @@ check(requests.every((x) => x.headers.get('x-api-key') === 'test-key' || x.heade
 check(requests.every((x) => x.headers.get('anthropic-version')), 'sends an API version');
 check(r.groups[0].items[0].why === 'מתאים לבשר', 'item carries the AI reason');
 check(/מגש/.test(calls[1].messages[0].content[0].text), 'step 3 candidates include trays');
+check(/הבנו שאתם מחפשים/.test(calls[0].system), 'step 1 is told how "understood" is shown to the customer');
 check(/אל תכתוב שהמחיר/.test(calls[1].system), 'step 3 forbids unsupported price and quality claims');
 
 // 2. Photo request is sent as an image block.
@@ -67,6 +68,17 @@ calls.length = 0;
 script = [{ understood: 'כוס נייר', groups: [{ title: 'כוסות', keywords: ['כוס', 'כוסות נייר'], categories: [] }] }, { groups: [], missing: 'אין' }];
 r = await (await call({ image: { type: 'image/jpeg', data: Buffer.from('fake').toString('base64') } })).json();
 check(calls[0].messages[0].content[0].type === 'image', 'photo reaches the model as an image');
+
+// 2b. "Missing" never contradicts the products shown, and a real gap still reaches the customer.
+const withMissing = async (missing) => {
+  script = [
+    { understood: 'מגשים לבשר וסכינים', groups: [{ title: 'מגשים לבשר', keywords: ['מגש', 'קלקר'], categories: ['מגשי קלקר'] }] },
+    (body) => JSON.stringify({ groups: [{ title: 'מגשים לבשר', items: [{ id: Number(body.messages[0].content[0].text.match(/^(\d+)\|/m)[1]), why: 'מגש' }] }], missing }),
+  ];
+  return (await (await call({ q: 'מגשים לבשר וסכינים' })).json()).missing;
+};
+check(await withMissing('מגשים לבשר') === '', 'missing is cleared when that product type was found');
+check(await withMissing('סכינים') === 'סכינים', 'a real gap is still reported');
 
 // 3. AI failure falls back to word search.
 script = [() => 'not json'];
