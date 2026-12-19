@@ -1,18 +1,22 @@
 // YMARKET AI product search — Cloudflare Worker.
 //
 // POST /ai-search  { q?: string, image?: { data: base64, type: "image/jpeg"|"image/png"|"image/webp" } }
-//   1. Claude Haiku reads the request (and photo) and turns it into keyword groups.
+//   1. Claude Haiku (on Amazon Bedrock) reads the request (and photo) and turns it into keyword groups.
 //   2. The Worker scores the real catalog (/data/products.json) locally.
 //   3. Claude Haiku picks the products that fit, with a short reason for each.
 // Returns { understood, groups:[{ title, items:[{ id, name, price, image, url, category, why }] }], missing }.
 //
-// Secrets / bindings (see wrangler.toml): ANTHROPIC_API_KEY (secret), LIMITER (rate limit, optional).
+// Secrets / bindings (see wrangler.toml): AWS_BEARER_TOKEN_BEDROCK (secret, an Amazon Bedrock API key),
+// AWS_REGION (var), LIMITER (rate limit, optional).
 
 import Anthropic from '@anthropic-ai/sdk';
 import { jsonSchemaOutputFormat } from '@anthropic-ai/sdk/helpers/json-schema';
 import { indexItem, search, toks } from './match.js';
 
-const MODEL = 'claude-haiku-5-5';
+// Bedrock's Messages API endpoint takes the same request body as the Claude API; model IDs carry an "anthropic." prefix.
+const MODEL = 'anthropic.claude-haiku-5-5';
+const DEFAULT_REGION = 'us-east-1';
+const bedrockURL = (region) => `https://bedrock-mantle.${region}.api.aws/anthropic`;
 const CATALOG_TTL_MS = 60 * 60 * 1000;
 const MAX_QUERY = 300;
 const MAX_IMAGE_B64 = 2_000_000; // ~1.5 MB image
@@ -142,7 +146,11 @@ export default {
     if (!q && !img) return json({ error: 'empty' }, 400);
 
     const cat = await loadCatalog(env, origin);
-    const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });
+    const client = new Anthropic({
+      apiKey: env.AWS_BEARER_TOKEN_BEDROCK,
+      authToken: null,
+      baseURL: bedrockURL(env.AWS_REGION || DEFAULT_REGION),
+    });
 
     // Fallback answer when the AI is unavailable: the word search on its own.
     const plain = () => ({
