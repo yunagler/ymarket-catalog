@@ -1,0 +1,20 @@
+name = "ymarket-ai-search"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+# The Worker answers on the site's own address, so the browser calls /ai-search
+# with no cross-site request. Requires the ymarket.co.il zone on this Cloudflare account.
+routes = [{ pattern = "ymarket.co.il/ai-search", zone_name = "ymarket.co.il" }]
+
+[vars]
+ALLOWED_ORIGIN = "https://ymarket.co.il"
+# CATALOG_URL = "https://ymarket.co.il/data/products.json"
+
+# 20 AI searches a minute per visitor IP.
+[[ratelimits]]
+name = "LIMITER"
+namespace_id = "1001"
+simple = { limit = 20, period = 60 }
+
+# Secret, set once (never in this file):  npx wrangler secret put ANTHROPIC_API_KEY

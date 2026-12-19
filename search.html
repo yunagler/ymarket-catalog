@@ -90,6 +90,28 @@
       .p-card__body{padding:10px 12px}
       .search-hero{padding:2rem 0}
     }
+    /* AI search */
+    .search-bar input{padding-left:60px}
+    .search-cam{position:absolute;left:8px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;border-radius:12px;background:rgba(255,255,255,.16);color:#fff;cursor:pointer;font-size:1.05rem}
+    .search-cam:hover{background:rgba(255,255,255,.26)}
+    .search-cam:focus-visible{outline:3px solid #FFB020;outline-offset:2px}
+    .search-bar .search-cam i{position:static;transform:none;color:inherit;pointer-events:none}
+    .ai-hint{margin:12px auto 0;max-width:640px;color:rgba(255,255,255,.7);font-size:var(--fs-sm)}
+    .ai-photo{display:none;align-items:center;gap:10px;justify-content:center;margin:12px auto 0;color:#fff;font-size:var(--fs-sm)}
+    .ai-photo img{width:44px;height:44px;object-fit:cover;border-radius:10px;border:2px solid rgba(255,255,255,.4)}
+    .ai-photo button{background:none;border:0;color:#fff;text-decoration:underline;cursor:pointer;font:inherit}
+    .ai-panel{background:var(--surface);border:1px solid var(--border);border-inline-start:5px solid #FFB020;border-radius:var(--r-lg);padding:18px 20px;margin-bottom:28px}
+    .ai-panel[hidden]{display:none}
+    .ai-panel__head{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--navy-700)}
+    .ai-panel__head i{color:#FFB020}
+    .ai-panel__under{margin:6px 0 0;color:var(--text-muted)}
+    .ai-panel h3{font-size:var(--fs-md);margin:20px 0 10px;color:var(--navy-700)}
+    .ai-panel .results-grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+    .p-card__why{font-size:.8rem;color:#0B3D91;margin-top:6px;line-height:1.35}
+    .ai-panel__missing{margin-top:14px;font-size:var(--fs-sm);color:var(--text-muted)}
+    .ai-spin{display:inline-block;width:16px;height:16px;border:2px solid var(--border);border-top-color:#FFB020;border-radius:50%;animation:aispin .8s linear infinite}
+    @keyframes aispin{to{transform:rotate(360deg)}}
+    @media (prefers-reduced-motion:reduce){.ai-spin{animation:none}}
   </style>
   <link rel="stylesheet" href="/css/site-header.css?v=202612061902">
 </head>
@@ -193,14 +215,19 @@
       <p id="searchSubtitle">מאות מוצרים במחירי סיטונאות</p>
       <div class="search-bar">
         <i class="fas fa-search"></i>
-        <input type="text" id="searchInput" placeholder="חפשו מוצר, קטגוריה או ברקוד..." autocomplete="off">
+        <input type="text" id="searchInput" placeholder="מה העסק צריך? למשל: משהו שמוריד שומן מהתנור" autocomplete="off" enterkeyhint="search">
+        <button type="button" class="search-cam" id="searchCam" aria-label="חיפוש לפי תמונה"><i class="fas fa-camera"></i></button>
+        <input type="file" id="searchFile" accept="image/*" hidden>
       </div>
+      <div class="ai-photo" id="aiPhoto"><img id="aiPhotoImg" alt="התמונה שהעליתם"><span>מחפשים לפי התמונה</span><button type="button" id="aiPhotoX">הסרה</button></div>
+      <p class="ai-hint">כתבו במילים שלכם או צלמו מוצר, ולחצו Enter לחיפוש חכם</p>
     </div>
   </section>
 
   <!-- Results -->
   <section class="results-section">
     <div class="container">
+      <div class="ai-panel" id="aiPanel" hidden aria-live="polite"></div>
       <div class="results-meta">
         <div class="results-count" id="resultsCount"></div>
       </div>
@@ -294,9 +321,11 @@
 
   <a href="https://wa.me/972549922492" class="whatsapp-float" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i></a>
 
+  <script src="/js/ym-match.js?v=1"></script>
   <script>
   (function(){
     var allProducts = [];
+    var index = [];
     var searchInput = document.getElementById('searchInput');
     var resultsGrid = document.getElementById('resultsGrid');
     var resultsCount = document.getElementById('resultsCount');
@@ -317,7 +346,7 @@
         return;
       }
 
-      var results = allProducts.filter(function(p){
+      var results = window.YMMatch && index.length ? YMMatch.search(index, query, 200) : allProducts.filter(function(p){
         return (p.name||'').toLowerCase().indexOf(q)!==-1 ||
           (p.searchTags||'').toLowerCase().indexOf(q)!==-1 ||
           (p.description||'').toLowerCase().indexOf(q)!==-1 ||
@@ -333,33 +362,103 @@
         return;
       }
 
-      var html = '';
-      results.forEach(function(p){
-        var img = p.imageUrl || '/items/'+p.id+'.jpg';
-        var price = p.saleNis ? fmtPrice(p.saleNis) : 'צרו קשר';
-        html += '<a href="/products/'+encodeURIComponent(p.slug||'')+'/" class="p-card">' +
-          '<div class="p-card__img"><img src="'+img+'" alt="'+esc(p.name)+'" loading="lazy" onerror="this.src=\'https://placehold.co/200x200/f0f2f5/94a3b8?text=img\'"></div>' +
-          '<div class="p-card__body">' +
-            (p.categoryName ? '<div class="p-card__cat">'+esc(p.categoryName)+'</div>' : '') +
-            '<div class="p-card__name">'+esc(p.name)+'</div>' +
-            '<div class="p-card__price">'+price+'</div>' +
-            (p.unit ? '<div class="p-card__unit">'+esc(p.unit)+'</div>' : '') +
-          '</div></a>';
-      });
-      resultsGrid.innerHTML = html;
+      resultsGrid.innerHTML = results.map(function(p){
+        return card({ url: '/products/'+encodeURIComponent(p.slug||'')+'/', image: p.imageUrl || '/items/'+p.id+'.jpg', name: p.name, price: p.saleNis, category: p.categoryName, unit: p.unit });
+      }).join('');
     }
+
+    function card(p, why){
+      var price = p.price ? fmtPrice(p.price) : 'צרו קשר';
+      var url = /^\/products\//.test(p.url||'') ? p.url : '/search';
+      return '<a href="'+esc(url)+'" class="p-card">' +
+        '<div class="p-card__img"><img src="'+esc(p.image||'/images/placeholder.png')+'" alt="'+esc(p.name||'')+'" loading="lazy" onerror="this.src=\'https://placehold.co/200x200/f0f2f5/94a3b8?text=img\'"></div>' +
+        '<div class="p-card__body">' +
+          (p.category ? '<div class="p-card__cat">'+esc(p.category)+'</div>' : '') +
+          '<div class="p-card__name">'+esc(p.name||'')+'</div>' +
+          '<div class="p-card__price">'+price+'</div>' +
+          (p.unit ? '<div class="p-card__unit">'+esc(p.unit)+'</div>' : '') +
+          (why ? '<div class="p-card__why">'+esc(why)+'</div>' : '') +
+        '</div></a>';
+    }
+
+    // ── AI search: /ai-search understands free text and photos, and picks products with a reason ──
+    var aiPanel = document.getElementById('aiPanel');
+    var photo = null, aiCtl = null;
+    function aiShow(html){ aiPanel.innerHTML = html; aiPanel.hidden = false; }
+    function aiSearch(q){
+      q = (q||'').trim();
+      if(!q && !photo){ aiPanel.hidden = true; return; }
+      if(aiCtl) aiCtl.abort();
+      aiCtl = window.AbortController ? new AbortController() : null;
+      aiShow('<div class="ai-panel__head"><span class="ai-spin"></span> '+(photo?'מסתכלים על התמונה ומחפשים בשבילכם...':'מחפשים בשבילכם בחיפוש חכם...')+'</div>');
+      var payload = { q: q };
+      var send = function(){
+        fetch('/ai-search', { method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify(payload), signal: aiCtl && aiCtl.signal })
+          .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+          .then(function(d){
+            var n = 0, html = '';
+            (d.groups||[]).forEach(function(g){
+              if(!g.items || !g.items.length) return;
+              n += g.items.length;
+              html += '<h3>'+esc(g.title||'')+'</h3><div class="results-grid">'+g.items.map(function(it){ return card(it, it.why); }).join('')+'</div>';
+            });
+            if(window.YMarketAnalyst) try{ YMarketAnalyst.track('ai_search', { meta: { q: q.slice(0,120), photo: !!photo, results: n } }); }catch(e){}
+            if(!d.ai || !n){ aiPanel.hidden = true; return; }
+            aiShow('<div class="ai-panel__head"><i class="fas fa-wand-magic-sparkles"></i> חיפוש חכם</div>' +
+              (d.understood ? '<p class="ai-panel__under">הבנו שאתם מחפשים: '+esc(d.understood)+'</p>' : '') + html +
+              (d.missing ? '<p class="ai-panel__missing">לא מצאנו בקטלוג: '+esc(d.missing)+'. <a href="https://wa.me/972549922492" target="_blank" rel="noopener">שאלו אותנו בוואטסאפ</a></p>' : ''));
+          })
+          .catch(function(e){ if(e && e.name==='AbortError') return; aiPanel.hidden = true; });
+      };
+      if(photo){
+        var fr = new FileReader();
+        fr.onload = function(){ payload.image = { type: photo.type, data: String(fr.result).split(',')[1] }; send(); };
+        fr.readAsDataURL(photo);
+      } else send();
+    }
+    // Shrink a photo to 1024px JPEG before sending.
+    function shrink(file, cb){
+      var img = new Image(), u = URL.createObjectURL(file);
+      img.onload = function(){
+        var sc = Math.min(1, 1024/Math.max(img.width, img.height)), c = document.createElement('canvas');
+        c.width = Math.round(img.width*sc); c.height = Math.round(img.height*sc);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        c.toBlob(function(b){ URL.revokeObjectURL(u); cb(b); }, 'image/jpeg', .85);
+      };
+      img.onerror = function(){ URL.revokeObjectURL(u); };
+      img.src = u;
+    }
+    var camBtn = document.getElementById('searchCam'), fileIn = document.getElementById('searchFile');
+    camBtn.addEventListener('click', function(){ fileIn.click(); });
+    fileIn.addEventListener('change', function(){
+      var f = fileIn.files && fileIn.files[0]; if(!f) return;
+      shrink(f, function(b){
+        photo = b;
+        document.getElementById('aiPhotoImg').src = URL.createObjectURL(b);
+        document.getElementById('aiPhoto').style.display = 'flex';
+        searchTitle.textContent = 'חיפוש לפי תמונה';
+        aiSearch(searchInput.value);
+      });
+    });
+    document.getElementById('aiPhotoX').addEventListener('click', function(){
+      photo = null; fileIn.value = '';
+      document.getElementById('aiPhoto').style.display = 'none';
+      aiPanel.hidden = true;
+    });
 
     // Load products
     fetch('/data/products.json')
       .then(function(r){return r.json();})
       .then(function(data){
         allProducts = data.items || data.products || [];
+        if(window.YMMatch) index = allProducts.map(YMMatch.indexItem);
         // Check URL param
         var params = new URLSearchParams(window.location.search);
         var q = params.get('q') || params.get('search') || '';
         if(q){
           searchInput.value = q;
           renderResults(q);
+          aiSearch(q);
         } else {
           renderResults('');
         }
@@ -381,6 +480,7 @@
         var q = searchInput.value.trim();
         if(q) history.replaceState(null,'','?q='+encodeURIComponent(q));
         renderResults(q);
+        aiSearch(q);
       }
     });
 

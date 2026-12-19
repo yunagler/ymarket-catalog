@@ -14,7 +14,7 @@
           '<button type="button" class="gsearch-close" aria-label="סגור"><i class="fas fa-times"></i></button>' +
         '</form>' +
         '<div class="gsearch-results" id="gsearchResults"></div>' +
-        '<div class="gsearch-hint">הקלידו לפחות 2 תווים לחיפוש &bull; Enter למעבר לקטלוג</div>' +
+        '<div class="gsearch-hint">כתבו במילים שלכם &bull; Enter לחיפוש חכם עם AI &bull; <a href="/search" style="color:inherit">חיפוש לפי תמונה</a></div>' +
       '</div>';
     document.body.appendChild(overlay);
   }
@@ -45,6 +45,15 @@
 
   // Products cache
   var products = null;
+  var index = null;
+  // Hebrew-aware matcher (shared with the search page)
+  function loadMatcher(cb) {
+    if (window.YMMatch) return cb();
+    var sc = document.createElement('script');
+    sc.src = '/js/ym-match.js?v=1';
+    sc.onload = cb; sc.onerror = cb;
+    document.head.appendChild(sc);
+  }
   var loading = false;
 
   // Collapse variant-group members into one representative linking to the unified page
@@ -89,8 +98,11 @@
       .then(function(data){
         var items = Array.isArray(data) ? data : (data.items || data.products || []);
         products = collapseVariants(items, (data && data.variantGroups) || []);
-        loading = false;
-        cb(products);
+        loadMatcher(function(){
+          if (window.YMMatch) index = products.map(window.YMMatch.indexItem);
+          loading = false;
+          cb(products);
+        });
       })
       .catch(function(){
         // Fallback: try catalog page's embedded data
@@ -162,7 +174,8 @@
           return;
         }
         var results = [];
-        for (var i = 0; i < prods.length && results.length < 8; i++) {
+        if (index && window.YMMatch) results = window.YMMatch.search(index, input.value, 8);
+        else for (var i = 0; i < prods.length && results.length < 8; i++) {
           var p = prods[i];
           var name = (p.name || '').toLowerCase();
           var tags = (p.searchTags || '').toLowerCase();
